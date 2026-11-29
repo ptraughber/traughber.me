@@ -28,6 +28,8 @@ a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
 a:hover{text-decoration-color:var(--fg)}
 strong{font-weight:600}
 blockquote{margin:24px 0;padding:0 0 0 16px;border-left:2px solid var(--line);color:var(--muted);font-size:14px}
+.about{margin:72px 0 0;padding:32px 0 0;border-top:1px solid var(--line)}
+.about blockquote{margin:0}
 ul{padding-left:20px;margin:0 0 16px}
 hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -120,6 +122,8 @@ h2+.turn.start{margin-top:0}
     out.innerHTML=render(md);
     var h1=out.querySelector('h1'),w=document.getElementById('watch');
     if(h1&&w){w.hidden=false;h1.insertAdjacentElement('afterend',w);}
+    var about=[].find.call(out.querySelectorAll('blockquote'),function(q){return /^\s*About this transcript/.test(q.textContent);});
+    if(about){var sec=document.createElement('section');sec.className='about';sec.setAttribute('aria-label','About this transcript');sec.appendChild(about);out.appendChild(sec);}
     if(location.hash){var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView();}
   }).catch(function(){
     out.innerHTML='<p class="status">The transcript didn’t load. <a href="/hensman/transcript.md">Open it as plain text</a>.</p>';
