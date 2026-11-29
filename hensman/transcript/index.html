@@ -10,11 +10,15 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Don Hensman Oral History (2002): Transcript">
 <style>
-:root{--bg:#fff;--fg:#111;--muted:#8a8a8a;--line:#e4e4e4}
-@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#e8e8e8;--muted:#7a7a7a;--line:#2a2a2a}}
+:root{--bg:#fff;--fg:#111;--muted:#8a8a8a;--soft:#6b6b6b;--faint:#b5b5b5;--line:#e4e4e4}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#e8e8e8;--muted:#7a7a7a;--soft:#9a9a9a;--faint:#555;--line:#2a2a2a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:680px;margin:0 auto;padding:10vh 24px 80px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:0 0 40px;font-size:13px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--fg)}
+.crumbs [aria-current]{color:var(--fg)}
 .back{display:inline-block;margin:0 0 40px;color:var(--muted);text-decoration:none;font-size:13px}
 .back:hover{color:var(--fg)}
 h1{font-size:22px;font-weight:500;line-height:1.3;margin:0 0 20px}
@@ -28,11 +32,33 @@ ul{padding-left:20px;margin:0 0 16px}
 hr{border:0;border-top:1px solid var(--line);margin:40px 0}
 code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
 .status{color:var(--muted);font-size:14px}
+.watch{display:inline-flex;align-items:center;gap:8px;margin:0 0 28px;padding:6px 16px 6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--fg);font-size:13px;line-height:1.5;text-decoration:none;transition:border-color .15s}
+.watch:hover{border-color:var(--fg)}
+.watch[hidden]{display:none}
+.watch svg{width:14px;height:14px;fill:currentColor;flex:none}
+.watch .m{color:var(--muted)}
+main{max-width:760px}
+.turn{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;align-items:baseline;margin:0 0 14px}
+.turn.start{margin-top:30px}
+h2+.turn.start{margin-top:0}
+.ts{font:11px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--faint);text-align:right;font-variant-numeric:tabular-nums;user-select:none}
+.say p{margin:0}
+.who{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
+.turn.cooper .say p{font-size:14px;line-height:1.6;color:var(--soft)}
+.turn.cooper .who{color:var(--faint)}
+.turn.hensman .say p{font-size:18px;line-height:1.7;color:var(--fg)}
+.turn.hensman .who{color:var(--fg)}
+@media (max-width:560px){
+  .turn{grid-template-columns:1fr;row-gap:2px}
+  .ts{text-align:left;order:2;font-size:10px}
+  .turn.hensman .say p{font-size:17px}
+}
 </style>
 </head>
 <body>
 <main>
-<a class="back" href="/hensman/">Don Hensman</a>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Patrick Traughber</a><span aria-hidden="true">/</span><a href="/projects/">Projects</a><span aria-hidden="true">/</span><a href="/hensman/">Don Hensman</a><span aria-hidden="true">/</span><span aria-current="page">Transcript</span></nav>
+<a class="watch" id="watch" hidden href="https://www.youtube.com/watch?v=DhN-aCmTC0o" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.2v11.6c0 .5.6.8 1 .5l9.2-5.8a.6.6 0 0 0 0-1L4 1.7c-.4-.3-1 0-1 .5z"/></svg>Listen on YouTube <span class="m">· 4 hr 48 min</span></a>
 <article id="t"><p class="status">Loading the transcript…</p></article>
 <noscript><p><a href="/hensman/transcript.md">Read the transcript as plain text</a></p></noscript>
 </main>
@@ -53,8 +79,20 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
   function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');}
   function render(md){
     var lines=md.replace(/\r\n?/g,'\n').split('\n'),html=[],para=[],quote=[],list=[];
+    var speaker='';
+    function turn(lines){
+      var first=lines[0],m,who='',ts='',start=false;
+      if((m=first.match(/^\*\*\[(\d{1,2}:\d{2}(?::\d{2})?)\]\s+([A-Za-z .'-]+):\*\*\s*(.*)$/))){ts=m[1];who=m[2].trim();start=who!==speaker;speaker=who;first=m[3];}
+      else if((m=first.match(/^\[(\d{1,2}:\d{2}(?::\d{2})?)\]\s+(.*)$/))&&speaker){ts=m[1];who=speaker;first=m[2];}
+      else return null;
+      var cls=who.toLowerCase().replace(/[^a-z]+/g,'');
+      var body=[first].concat(lines.slice(1)).map(inline).join('<br>');
+      return '<div class="turn '+(cls==='hensman'||cls==='cooper'?cls:'other')+(start?' start':'')+'">'+
+        '<span class="ts">'+ts+'</span>'+
+        '<div class="say">'+(start?'<span class="who">'+esc(who)+'</span>':'')+'<p>'+body+'</p></div></div>';
+    }
     function flush(){
-      if(para.length){html.push('<p>'+para.map(inline).join('<br>')+'</p>');para=[];}
+      if(para.length){var t=turn(para);html.push(t||'<p>'+para.map(inline).join('<br>')+'</p>');para=[];}
       if(quote.length){html.push('<blockquote><p>'+quote.map(inline).join(' ')+'</p></blockquote>');quote=[];}
       if(list.length){html.push('<ul>'+list.map(function(i){return '<li>'+inline(i)+'</li>';}).join('')+'</ul>');list=[];}
     }
@@ -62,7 +100,7 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
       var m;
       if(!l.trim()){flush();return;}
       if((m=l.match(/^(#{1,3})\s+(.*)$/))){
-        flush();var n=m[1].length,t=m[2].trim();
+        flush();speaker='';var n=m[1].length,t=m[2].trim();
         html.push('<h'+n+' id="'+slug(t)+'">'+inline(t)+'</h'+n+'>');
         if(n===1)document.title=t.replace(/\s+—\s+Transcript$/,'')+' · Transcript';
         return;
@@ -80,6 +118,8 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
     if(!r.ok)throw new Error(r.status);return r.text();
   }).then(function(md){
     out.innerHTML=render(md);
+    var h1=out.querySelector('h1'),w=document.getElementById('watch');
+    if(h1&&w){w.hidden=false;h1.insertAdjacentElement('afterend',w);}
     if(location.hash){var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView();}
   }).catch(function(){
     out.innerHTML='<p class="status">The transcript didn’t load. <a href="/hensman/transcript.md">Open it as plain text</a>.</p>';
