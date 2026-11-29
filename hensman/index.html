@@ -25,6 +25,11 @@ h2{font-size:inherit;font-weight:500;margin:56px 0 8px}
 p{margin:0 0 14px}
 a{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
 a:hover{text-decoration-color:var(--fg)}
+.crumbs{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin:0 0 16px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--fg)}
+.crumbs .sep{color:var(--muted)}
+.crumbs h1{margin:0}
 .back{display:inline-block;margin:0 0 40px;color:var(--muted);text-decoration:none;font-size:13px}
 .back:hover{color:var(--fg)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
@@ -83,13 +88,15 @@ table.lost th{position:static}
 <body>
 <main>
 <div class="narrow">
-<h1>Don Hensman</h1>
-<p>Donald C. Hensman, FAIA, was born in Omaha, Nebraska. He studied at the USC School of Architecture, where he was assistant to professor Clayton Baldwin. With his classmate Conrad Buff III, he founded Buff &amp; Hensman, one of Southern California’s leading mid-century modern practices. The firm later worked as Buff, Straub &amp; Hensman, Buff, Hensman &amp; Associates and Buff, Smith &amp; Hensman.</p>
+<header class="crumbs"><nav aria-label="Breadcrumb" class="crumbs" style="margin:0"><a href="/">Patrick Traughber</a><span class="sep" aria-hidden="true">/</span><a href="/projects/">Projects</a><span class="sep" aria-hidden="true">/</span></nav><h1 aria-current="page">Don Hensman</h1></header>
+<p>Donald C. Hensman, FAIA, was born in Omaha, Nebraska, and grew up in Depression-era Hollywood. After two years as a Navy parachute rigger on Espiritu Santo in World War II, he went to the USC School of Architecture on the GI Bill. Paying his own way, he also worked as assistant to professor Clayton Baldwin. When Baldwin died during Hensman’s final semester, the dean asked him to take over Baldwin’s design classes, and he went from graduation straight to the faculty, teaching at USC for another ten years.</p>
+<p>He was practicing before he even graduated. With classmate Conrad Buff III, he spent his student summers designing tract houses in Lakewood, starting with 45 and eventually reaching close to 6,000. From there the two built one of the defining practices of California modernism: Buff &amp; Hensman, which became Buff, Straub &amp; Hensman when Calvin Straub joined, and later Buff, Hensman &amp; Associates and Buff, Smith &amp; Hensman.</p>
+<p>Their post-and-beam houses, laid out on an eight-foot module of wood and glass, dissolved the line between indoors and out and gave modernism a warmth all its own. The firm designed two houses for <i>Arts &amp; Architecture</i> magazine’s Case Study House program: No. 20, for graphic designer Saul Bass, and No. 28, the program’s last. Julius Shulman photographed their work; Ronald and Nancy Reagan commissioned them to design the California Governor’s Residence; and Steve McQueen, James Garner and costume designer Helen Rose all lived in houses they designed. Across five decades, from Pasadena hillsides to Malibu beaches and the Palm Springs desert, Hensman and his partners left behind the more than 200 houses and projects listed below.</p>
 
 <h2>The interview</h2>
 <p>In July 2002, Hensman recorded an oral history with Sarah Cooper for the Pasadena Heritage Oral History Project. Over three sessions and nearly five hours, each held in a Pasadena house his firm designed, he talks about growing up in Hollywood, serving in the Navy in World War II, studying architecture at USC on the GI Bill, and designing Lakewood tract homes with Conrad Buff. He also covers Case Study Houses No. 20 and No. 28, meeting Frank Lloyd Wright at Taliesin, the California Governor’s Residence he designed for the Reagans, and clients from Saul Bass to Steve McQueen.</p>
 <div class="btns">
-<a class="btn" href="https://youtu.be/DhN-aCmTC0o" rel="noopener">Watch on YouTube</a>
+<a class="btn" href="https://youtu.be/DhN-aCmTC0o" rel="noopener">Listen on YouTube</a>
 <a class="btn" href="/hensman/transcript/">Read the full transcript</a>
 </div>
 <p class="muted credit">Audio courtesy of Pasadena Heritage, via <a href="https://www.usmodernist.org/bh.htm" rel="noopener">USModernist</a>.</p>
