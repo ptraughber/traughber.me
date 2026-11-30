@@ -89,9 +89,9 @@ def row_html(r):
     return (
         f'<tr data-year="{year_key(r["Year"])}" data-city="{esc(r["City"].lower())}" data-arch="{esc(r["Architect"].lower())}">'
         f'<td class="name">{esc(r["House"])}{tag}</td>'
+        f'<td class="addr">{addr}</td>'
         f'<td class="yr">{esc(r["Year"])}</td>'
         f'<td class="arch">{esc(r["Architect"])}</td>'
-        f'<td>{addr}</td>'
         f'<td>{esc(r["City"])}</td>'
         f'<td>{esc(r["State"])}</td>'
         f'<td class="media">{media_html(r.get("Media", ""))}</td>'
