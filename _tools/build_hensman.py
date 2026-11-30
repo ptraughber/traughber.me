@@ -33,6 +33,50 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
+# Media column: links separated by " ; ". Each is a URL, or "Label | URL" to set the link text.
+LABELS = {
+    "usmodernist.org": "USModernist", "pcad.lib.washington.edu": "PCAD", "youtube.com": "YouTube",
+    "youtu.be": "YouTube", "vimeo.com": "Vimeo", "latimes.com": "LA Times", "dwell.com": "Dwell",
+    "curbed.com": "Curbed", "architecturaldigest.com": "Architectural Digest", "dirt.com": "Dirt",
+    "mansionglobal.com": "Mansion Global", "wikipedia.org": "Wikipedia", "wikimedia.org": "Wikimedia",
+    "getty.edu": "Getty", "archive.org": "Internet Archive", "modernlivingla.com": "Modern Living LA",
+    "beyondshelter.com": "Beyond Shelter", "arroyocasa.com": "Arroyo Casa",
+    "pasadenaheritage.org": "Pasadena Heritage", "themodernhouse.com": "The Modern House",
+    "wallpaper.com": "Wallpaper", "nps.gov": "National Park Service", "nytimes.com": "New York Times",
+    "wsj.com": "Wall Street Journal", "pasadenanow.com": "Pasadena Now", "buffsmithandhensman.com": "Buff, Smith & Hensman",
+}
+VIDEO_HOSTS = ("youtube.com", "youtu.be", "vimeo.com")
+
+
+def host(u):
+    h = re.sub(r"^https?://", "", u).split("/")[0].split(":")[0].lower()
+    return h[4:] if h.startswith("www.") else h
+
+
+def media(cell):
+    """Return [(label, url, is_video)] from a Media cell."""
+    out = []
+    for item in (x.strip() for x in cell.split(" ; ")):
+        if not item:
+            continue
+        label, _, url = item.rpartition(" | ")
+        url = url.strip()
+        h = host(url)
+        if not label:
+            label = next((v for k, v in LABELS.items() if h == k or h.endswith("." + k)), None)
+            label = label or h.rsplit(".", 1)[0].split(".")[-1].capitalize()
+        out.append((label.strip(), url, any(h == v or h.endswith("." + v) for v in VIDEO_HOSTS)))
+    return out
+
+
+def media_html(cell):
+    vid = ' class="vid"'
+    return " ".join(
+        f'<a href="{esc(u)}" rel="noopener"{vid if v else ""}>{esc(l)}</a>'
+        for l, u, v in media(cell)
+    )
+
+
 def row_html(r):
     links = [u.strip() for u in r["Google Maps"].split(" ; ") if u.strip()]
     addr = esc(r["Address"])
@@ -50,6 +94,7 @@ def row_html(r):
         f'<td>{addr}</td>'
         f'<td>{esc(r["City"])}</td>'
         f'<td>{esc(r["State"])}</td>'
+        f'<td class="media">{media_html(r.get("Media", ""))}</td>'
         "</tr>"
     )
 
@@ -78,6 +123,7 @@ def main():
             "g": links[0] if links else "",
             "ll": [float(r["Latitude"]), float(r["Longitude"])],
             "ap": 1 if r.get("Location", "").startswith("approximate") else 0,
+            "m": [[l, u, 1 if v else 0] for l, u, v in media(r.get("Media", ""))],
         })
     data = json.dumps(points, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = re.sub(r'(<script id="map-data" type="application/json">).*?(</script>)',
