@@ -2202,7 +2202,7 @@
     0.008
    ]
   ],
-  "real_mtime": 1797021495,
+  "real_mtime": 1797021551,
   "real_size": [
    95,
    600
@@ -6940,6 +6940,11 @@
     "#f0eedc",
     0.001
    ]
+  ],
+  "real_mtime": 1797021934,
+  "real_size": [
+   92,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -18456,6 +18461,11 @@
     0.001
    ]
   ],
+  "real_mtime": 1797021933,
+  "real_size": [
+   97,
+   600
+  ],
   "source": "openlibrary",
   "strip": [
    "#010101",
@@ -18593,6 +18603,11 @@
     "#362f37",
     0.001
    ]
+  ],
+  "real_mtime": 1797021934,
+  "real_size": [
+   105,
+   600
   ],
   "source": "wikipedia",
   "strip": [
