@@ -54,6 +54,8 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "books" / "index.html"
 COVERS = ROOT / "books" / "covers"
 SPINES = ROOT / "books" / "spines"
+# Photographs of the books' real spines, found by image search and cropped by hand (_tools/real_spines.md).
+REAL_SPINES = SPINES / "real"
 CACHE = ROOT / "_tools" / "books_cache.json"
 GOODREADS_USER = "6672572"
 RSS = "https://www.goodreads.com/review/list_rss/{user}?shelf=read&page={page}"
@@ -542,8 +544,6 @@ def shelf_html(books):
         items = sorted(groups[key], key=sort_key)
         num, name = (f"{key}00", DEWEY[key]) if key != "U" else ("", "Awaiting classification")
         out.append(f'<section class="bay" data-class="{esc(key)}" aria-label="{esc(num + " " + name)}">')
-        out.append(f'<div class="sign"><div class="plate"><span class="num">{esc(num)}</span>'
-                   f'<span class="name">{esc(name)}</span></div></div>')
         out.append('<ul class="shelf">')
         for b in items:
             pages = b["pages"] or 180 + h(b["id"], "p") % 260
@@ -553,12 +553,19 @@ def shelf_html(books):
             per, extra, lo, spread = {"hc": (15, 16, .92, 9), "pb": (16, 12, .81, 8), "mm": (19, 10, .70, 5)}.get(kind, (15, 14, .86, 12))
             width = max(18, min(64, round(extra + pages / per)))
             height = lo + (h(b["id"], "h") % spread) / 100
+            real = b.get("real")
+            if real:
+                # The photo's own proportions give the book's thickness against its height (spines are 192px
+                # at full height). A spine photographed at an angle comes out squeezed, so never go much
+                # thinner than the page count suggests.
+                width = max(round(real * 192 * height), round(width * .6), 10)
             old = b["year"].isdigit() and int(b["year"]) < 1960
             face = "serif" if old else ("caps" if h(b["id"], "f") % 5 < 2 else "sans")
             serif = face == "serif"
             order = " af" if h(b["id"], "o") % 5 < 2 else ""
             pub = imprint(b.get("publisher", "")) if kind != "cloth" else ""
             pub_html = f'<span class="pub"><span class="mark">{esc(pub.upper())}</span></span>' if pub else ""
+            paint = f'url(spines/real/{b["id"]}.jpg) 0 0/100% 100%,{b["paint"][2]}' if real else b["paint"][0]
             creases = f';--cx:{h(b["id"], "x") % 60}px;--cy:{h(b["id"], "y") % 300}px' if kind in ("pb", "mm") else ""
             q_ = esc(f'{b["title"]} {b["author"]} {b["series"]} {b["call"]}'.lower())
             year = f'<span class="y">{esc(b["year"])}</span>' if b["year"] else ""
@@ -566,15 +573,14 @@ def shelf_html(books):
             title = b["title"] if serif else b["title"].upper()
             author = last_name(b["author"]) if serif else last_name(b["author"]).upper()
             out.append(
-                f'<li data-q="{q_}"><button class="book {face} {kind}{order}" type="button" data-id="{esc(b["id"])}" '
-                f'style="--w:{width};--hf:{height:.2f};--bg:{b["paint"][0]};--ink:{b["paint"][1]}{creases}" aria-label="{esc(label)}">'
+                f'<li data-q="{q_}"><button class="book {face} {kind}{order}{" real" if real else ""}" type="button" data-id="{esc(b["id"])}" '
+                f'style="--w:{width};--hf:{height:.2f};--bg:{paint};--ink:{b["paint"][1]}{creases}" aria-label="{esc(label)}">'
                 f'<span class="title"><span class="fit" data-max="18">{esc(title)}</span></span>'
                 f'<span class="auth"><span class="fit" data-max="11" data-lines="1">{esc(author)}</span></span>'
                 f'{pub_html}'
                 f'<span class="slip" aria-hidden="true"><b>{esc(b["title"])}</b><span>{esc(b["author"])}</span>{year}</span>'
                 f'</button></li>'
             )
-        out.append('<li class="bookend" aria-hidden="true"></li>')
         out.append("</ul></section>")
     return "\n".join(out)
 
@@ -809,6 +815,17 @@ def main():
         else:
             b["paint"] = spine_paint(strip, b["id"])
         b["kind"] = binding_kind(b) if b["cover"] else "cloth"
+        # A photograph of the real spine, when there is one, replaces all of the above on the shelf.
+        real = REAL_SPINES / f'{b["id"]}.jpg'
+        b["real"] = None
+        if real.exists():
+            if info.get("real_size") is None or info.get("real_mtime") != int(real.stat().st_mtime):
+                info["real_size"], info["real_mtime"] = list(image_size(real)), int(real.stat().st_mtime)
+                save()
+            w, hh = info["real_size"]
+            b["real"] = w / hh
+            if b["kind"] == "cloth":
+                b["kind"] = "hc"
         b["spine"] = b["paint"][2]
         b["ddc"] = classify(b, info)
         b["cutter"] = cutter(re.split(r"\s*(?:&|,|\band\b)\s*", b["author"])[0])
