@@ -176,27 +176,29 @@ header{height:var(--board)}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Shelving after Wright's Usonian libraries: long, thin cypress shelves run the width of the
-   wall on slim standards, with no case around them. Each Dewey class sits between a pair of
-   standards; where two classes meet they share one, and the standards of the lowest row run
-   on below the bottom shelf. The shelves are drawn across the whole wall in one layer, so
-   they line up across classes. */
+   wall between two slim standards, with no case around them, and the standards run on below
+   the bottom shelf. The books are packed along the shelves in one run, in Dewey order, so
+   every shelf is full but the last: each class and its list are only there for search and
+   screen readers (display:contents), and the spare room on a shelf is shared out as hairline
+   gaps between its books. */
 main{padding:0 20px;overflow-x:clip}
-.case{position:relative;z-index:1;display:flex;flex-wrap:wrap;max-width:1240px;margin:0 auto var(--board);padding-right:12px}
+.case{--post:12px;position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:space-between;max-width:1240px;margin:0 auto var(--board);
+  padding:0 calc(var(--post) + 12px) calc(var(--board) - 14px);
+  background:
+    linear-gradient(90deg,rgba(30,8,0,.55),rgba(255,222,180,.22) 2px,rgba(255,222,180,.06) 5px,transparent 8px,rgba(30,8,0,.4) 11px,rgba(30,8,0,.7)) 0 0/var(--post) 100% no-repeat,
+    linear-gradient(90deg,rgba(30,8,0,.55),rgba(255,222,180,.22) 2px,rgba(255,222,180,.06) 5px,transparent 8px,rgba(30,8,0,.4) 11px,rgba(30,8,0,.7)) 100% 0/var(--post) 100% no-repeat,
+    var(--wood-v) 0 0/var(--post) 100% no-repeat,var(--wood-v) 100% 0/var(--post) 100% no-repeat}
 .case::before,.case::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
 .case::before{top:0;bottom:0;background:var(--plank) 0 var(--bh)/1024px var(--row) repeat}
 /* The shelf's shadow on the wall below it */
 .case::after{top:calc(var(--bh) + 21px);bottom:-30px;background:linear-gradient(rgba(30,8,0,.5),rgba(30,8,0,.16) 9px,transparent 30px) 0 0/100% var(--row) repeat-y}
-.bay{position:relative;flex:1 1 auto;width:max-content;max-width:100%;min-width:min(100%,300px);padding:0 10px 0 24px}
+.bay,.shelf{display:contents}
 .bay[hidden]{display:none}
-.bay::before,.bay.end::after{content:"";position:absolute;top:0;bottom:0;left:0;width:12px;
-  background:linear-gradient(90deg,rgba(30,8,0,.55),rgba(255,222,180,.22) 2px,rgba(255,222,180,.06) 5px,transparent 8px,rgba(30,8,0,.4) 11px,rgba(30,8,0,.7)),var(--wood-v);
-  box-shadow:4px 0 7px -2px rgba(30,8,0,.45),-2px 0 4px -1px rgba(30,8,0,.3)}
-.bay.end::after{left:auto;right:-12px}
-.bay.low::before,.bay.low.end::after{bottom:calc(14px - var(--board))}
-
-.shelf{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:flex-start;min-height:var(--row)}
+.shelf{list-style:none}
 .shelf>li{height:var(--row);display:flex;align-items:flex-end;padding-bottom:calc(var(--lip) - 5px)}
 .shelf>li[hidden]{display:none}
+/* Takes up the rest of the last shelf, so its books stay together at the left */
+.fill{flex:1 0 0;height:var(--row)}
 
 /* Spines. Each is a slice of the book's real cover (where the jacket wraps onto the spine),
    lettered in a color the cover uses, with the publisher at the foot, and made up as its
@@ -330,10 +332,7 @@ footer a{color:var(--brass)}
 @media (max-width:600px){
   :root{--bh:168px;--k:.78}
   main{padding:0 10px}
-  .bay{padding:0 6px 0 18px;min-width:100%}
-  .bay::before,.bay.end::after{width:10px}
-  .bay.end::after{right:-10px}
-  .case{padding-right:10px}
+  .case{--post:10px;padding-left:calc(var(--post) + 6px);padding-right:calc(var(--post) + 6px)}
   .clerestory{background-size:100% 13px,100% 15px,auto,212px 100%,300px 100%,250px 100%,360px 100%,200px 100%,auto}
 }
 </style>
@@ -514,6 +513,7 @@ footer a{color:var(--brass)}
 <li data-q="the wide wide sea: imperial ambition, first contact and the fateful final voyage of captain james cook hampton sides  996.902 sid"><button class="book caps hc af" type="button" data-id="191746386" style="--w:43;--hf:0.94;--bg:url(spines/191746386.jpg) 0 0/100% 100%,#606e57;--ink:#0e1b1f" aria-label="The Wide Wide Sea: Imperial Ambition, First Contact and the Fateful Final Voyage of Captain James Cook by Hampton Sides, 2024"><span class="title"><span class="fit" data-max="18">THE WIDE WIDE SEA: IMPERIAL AMBITION, FIRST CONTACT AND THE FATEFUL FINAL VOYAGE OF CAPTAIN JAMES COOK</span></span><span class="auth"><span class="fit" data-max="11" data-lines="1">SIDES</span></span><span class="pub"><span class="mark">DOUBLEDAY</span></span><span class="slip" aria-hidden="true"><b>The Wide Wide Sea: Imperial Ambition, First Contact and the Fateful Final Voyage of Captain James Cook</b><span>Hampton Sides</span><span class="y">2024</span></span></button></li>
 </ul></section>
 <!-- shelves:end -->
+<i class="fill" aria-hidden="true"></i>
 </div>
 <p class="empty" id="empty" hidden>Nothing on the shelves matches that.</p>
 </main>
@@ -697,16 +697,6 @@ footer a{color:var(--brass)}
       el.innerHTML = best.lines.map(escHTML).join('<br>');
     }
   }
-  // Which classes end a row of the wall (they carry its right-hand standard) and which stand
-  // in the bottom row (their standards run on below the lowest shelf).
-  function standards() {
-    const bays = [...document.querySelectorAll('.bay:not([hidden])')];
-    const bottom = Math.max(...bays.map(b => b.offsetTop));
-    bays.forEach((b, i) => {
-      b.classList.toggle('end', !bays[i + 1] || bays[i + 1].offsetTop !== b.offsetTop);
-      b.classList.toggle('low', b.offsetTop === bottom);
-    });
-  }
   // Keep a book's catalog slip on screen when the book stands near the edge of the wall.
   const nudge = e => {
     const s = e.target.closest?.('.book')?.querySelector('.slip');
@@ -718,7 +708,6 @@ footer a{color:var(--brass)}
   document.addEventListener('pointerover', nudge);
   document.addEventListener('focusin', nudge);
   function fitAll(again) {
-    standards();
     let retry = false;
     sizeAuthors();
     const jobs = [];
