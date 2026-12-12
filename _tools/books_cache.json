@@ -500,6 +500,11 @@
     0.001
    ]
   ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   98,
+   600
+  ],
   "source": "openlibrary",
   "strip": [
    "#f2de7e",
@@ -1088,6 +1093,11 @@
     0.017
    ]
   ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   50,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#3b3a3e",
@@ -1209,9 +1219,9 @@
     0.103
    ]
   ],
-  "real_mtime": 1797017147,
+  "real_mtime": 1797036466,
   "real_size": [
-   39,
+   115,
    600
   ],
   "section": "621.39",
@@ -1531,6 +1541,11 @@
     "#98886b",
     0.012
    ]
+  ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   135,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -1884,6 +1899,11 @@
     "#a3c740",
     0.005
    ]
+  ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   52,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -3875,6 +3895,11 @@
     0.013
    ]
   ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   50,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#6ca524",
@@ -4316,6 +4341,11 @@
     "#58603c",
     0.001
    ]
+  ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   80,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -5130,6 +5160,11 @@
     "#736853",
     0.005
    ]
+  ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   57,
+   600
   ],
   "section": "979.461",
   "source": "openlibrary",
@@ -6941,7 +6976,7 @@
     0.001
    ]
   ],
-  "real_mtime": 1797021934,
+  "real_mtime": 1797022051,
   "real_size": [
    92,
    600
@@ -7095,9 +7130,9 @@
     0.001
    ]
   ],
-  "real_mtime": 1797017147,
+  "real_mtime": 1797036466,
   "real_size": [
-   27,
+   43,
    600
   ],
   "section": "591.59",
@@ -7429,6 +7464,11 @@
     "#2d361f",
     0.002
    ]
+  ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   108,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -7888,6 +7928,11 @@
     "#675c67",
     0.003
    ]
+  ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   48,
+   600
   ],
   "section": "306.481",
   "source": "wikipedia",
@@ -9592,9 +9637,9 @@
     0.003
    ]
   ],
-  "real_mtime": 1797017147,
+  "real_mtime": 1797036466,
   "real_size": [
-   25,
+   62,
    600
   ],
   "section": "658.4",
@@ -10221,6 +10266,11 @@
     "#31362e",
     0.01
    ]
+  ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   85,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -13864,6 +13914,11 @@
     0.007
    ]
   ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   30,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#7889b5",
@@ -13989,6 +14044,11 @@
     "#a6a69a",
     0.017
    ]
+  ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   48,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -14396,6 +14456,11 @@
     "#c2b88e",
     0.005
    ]
+  ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   39,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -15953,6 +16018,11 @@
     0.021
    ]
   ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   108,
+   600
+  ],
   "section": "629.45",
   "source": "wikipedia",
   "strip": [
@@ -16075,6 +16145,11 @@
     "#4989c5",
     0.021
    ]
+  ],
+  "real_mtime": 1797036889,
+  "real_size": [
+   111,
+   600
   ],
   "section": "338.762",
   "source": "openlibrary",
@@ -16445,6 +16520,11 @@
     "#d0b89c",
     0.007
    ]
+  ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   57,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -16840,6 +16920,11 @@
     "#326b88",
     0.003
    ]
+  ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   52,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -18107,9 +18192,9 @@
     0.001
    ]
   ],
-  "real_mtime": 1797017147,
+  "real_mtime": 1797036466,
   "real_size": [
-   28,
+   75,
    600
   ],
   "source": "wikipedia",
@@ -18349,6 +18434,11 @@
     0.003
    ]
   ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   66,
+   600
+  ],
   "source": "openlibrary",
   "strip": [
    "#020202",
@@ -18461,7 +18551,7 @@
     0.001
    ]
   ],
-  "real_mtime": 1797021933,
+  "real_mtime": 1797022051,
   "real_size": [
    97,
    600
@@ -18604,7 +18694,7 @@
     0.001
    ]
   ],
-  "real_mtime": 1797021934,
+  "real_mtime": 1797022051,
   "real_size": [
    105,
    600
@@ -18735,6 +18825,11 @@
     0.027
    ]
   ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   92,
+   600
+  ],
   "section": "973.932",
   "source": "wikipedia",
   "strip": [
@@ -18849,6 +18944,11 @@
     0.001
    ]
   ],
+  "real_mtime": 1797036466,
+  "real_size": [
+   54,
+   600
+  ],
   "section": "796.352",
   "source": "openlibrary",
   "strip": [
@@ -18902,9 +19002,9 @@
    "publisher": "W. W. Norton & Company"
   },
   "kind": "",
-  "real_mtime": 1797017147,
+  "real_mtime": 1797036466,
   "real_size": [
-   82,
+   67,
    600
   ],
   "section": "530.092",
