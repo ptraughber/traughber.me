@@ -6,6 +6,8 @@ Usage (from the repo root):
     python3 _tools/build_books.py export.csv      # or a library export (My Books -> Import and export)
     add --force to write the page even if far fewer books come back than are on it now
 
+The books on the "currently-reading" shelf are stacked on a side table beside the shelves.
+
 The RSS feed is public only while the Goodreads profile is visible to anyone (Settings ->
 Privacy). A GitHub Action (.github/workflows/books.yml) runs this daily and publishes changes.
 The feed has no binding or publisher: those are kept in the cache from a CSV import, or looked
@@ -30,6 +32,7 @@ To fix a book, edit its entry in _tools/books_cache.json and run the script agai
   "cover"        an image URL (also delete books/covers/<id>.jpg and its "color")
   "author_override"  the author's name, when Goodreads has it garbled
   "year_override"    the year first published, when Goodreads has it wrong
+  "hide"         true to leave the book off the shelves
 
 Jekyll (GitHub Pages) skips folders starting with "_", so this script is not published.
 """
@@ -58,9 +61,11 @@ SPINES = ROOT / "books" / "spines"
 REAL_SPINES = SPINES / "real"
 CACHE = ROOT / "_tools" / "books_cache.json"
 GOODREADS_USER = "6672572"
-RSS = "https://www.goodreads.com/review/list_rss/{user}?shelf=read&page={page}"
+RSS = "https://www.goodreads.com/review/list_rss/{user}?shelf={shelf}&page={page}"
+READING = "currently-reading"
 START, END = "<!-- shelves:start -->", "<!-- shelves:end -->"
 DSTART, DEND = "<!-- data:start -->", "<!-- data:end -->"
+RSTART, REND = "<!-- reading:start -->", "<!-- reading:end -->"
 UA = "traughber.me-library-builder/1.0 (+https://traughber.me/books/)"
 
 DEWEY = {
@@ -546,43 +551,67 @@ def shelf_html(books):
         out.append(f'<section class="bay" data-class="{esc(key)}" aria-label="{esc(num + " " + name)}">')
         out.append('<ul class="shelf">')
         for b in items:
-            pages = b["pages"] or 180 + h(b["id"], "p") % 260
-            kind = b["kind"]
-            # Thickness from the page count (hardcover boards add a little; mass-market paper is thin),
-            # height from the format, as fractions of the tallest spine.
-            per, extra, lo, spread = {"hc": (15, 16, .92, 9), "pb": (16, 12, .81, 8), "mm": (19, 10, .70, 5)}.get(kind, (15, 14, .86, 12))
-            width = max(18, min(64, round(extra + pages / per)))
-            height = lo + (h(b["id"], "h") % spread) / 100
-            real = b.get("real")
-            if real:
-                # The photo's own proportions give the book's thickness against its height (spines are 192px
-                # at full height). A spine photographed at an angle comes out squeezed, so never go much
-                # thinner than the page count suggests.
-                width = max(round(real * 192 * height), round(width * .6), 10)
-            old = b["year"].isdigit() and int(b["year"]) < 1960
-            face = "serif" if old else ("caps" if h(b["id"], "f") % 5 < 2 else "sans")
-            serif = face == "serif"
-            order = " af" if h(b["id"], "o") % 5 < 2 else ""
-            pub = imprint(b.get("publisher", "")) if kind != "cloth" else ""
-            pub_html = f'<span class="pub"><span class="mark">{esc(pub.upper())}</span></span>' if pub else ""
-            paint = f'url(spines/real/{b["id"]}.jpg) 0 0/100% 100%,{b["paint"][2]}' if real else b["paint"][0]
-            creases = f';--cx:{h(b["id"], "x") % 60}px;--cy:{h(b["id"], "y") % 300}px' if kind in ("pb", "mm") else ""
             q_ = esc(f'{b["title"]} {b["author"]} {b["series"]} {b["call"]}'.lower())
-            year = f'<span class="y">{esc(b["year"])}</span>' if b["year"] else ""
-            label = f'{b["title"]} by {b["author"]}' + (f', {b["year"]}' if b["year"] else "")
-            title = b["title"] if serif else b["title"].upper()
-            author = last_name(b["author"]) if serif else last_name(b["author"]).upper()
-            out.append(
-                f'<li data-q="{q_}"><button class="book {face} {kind}{order}{" real" if real else ""}" type="button" data-id="{esc(b["id"])}" '
-                f'style="--w:{width};--hf:{height:.2f};--bg:{paint};--ink:{b["paint"][1]}{creases}" aria-label="{esc(label)}">'
-                f'<span class="title"><span class="fit" data-max="18">{esc(title)}</span></span>'
-                f'<span class="auth"><span class="fit" data-max="11" data-lines="1">{esc(author)}</span></span>'
-                f'{pub_html}'
-                f'<span class="slip" aria-hidden="true"><b>{esc(b["title"])}</b><span>{esc(b["author"])}</span>{year}</span>'
-                f'</button></li>'
-            )
+            out.append(f'<li data-q="{q_}">{book_html(b)}</li>')
         out.append("</ul></section>")
     return "\n".join(out)
+
+
+def stack_html(books):
+    """The books being read, lying one on another on the side table, the longest at the bottom."""
+    items = sorted(books, key=lambda b: (-book_size(b)[1], -book_size(b)[0], b["id"]))
+    out = []
+    for b in reversed(items):  # top of the stack first
+        w, hf = book_size(b)
+        nudge = h(b["id"], "s") % 17 - 8
+        tilt = (h(b["id"], "t") % 7 - 3) / 4
+        out.append(f'<li style="--w:{w};--hf:{hf:.2f};--sx:{nudge}px;--tilt:{tilt:.2f}deg">{book_html(b)}</li>')
+    return "\n".join(out)
+
+
+def book_size(b):
+    """A spine's thickness (px at full scale) and height (as a fraction of the tallest spine)."""
+    pages = b["pages"] or 180 + h(b["id"], "p") % 260
+    kind = b["kind"]
+    # Thickness from the page count (hardcover boards add a little; mass-market paper is thin),
+    # height from the format, as fractions of the tallest spine.
+    per, extra, lo, spread = {"hc": (15, 16, .92, 9), "pb": (16, 12, .81, 8), "mm": (19, 10, .70, 5)}.get(kind, (15, 14, .86, 12))
+    width = max(18, min(64, round(extra + pages / per)))
+    height = lo + (h(b["id"], "h") % spread) / 100
+    real = b.get("real")
+    if real:
+        # The photo's own proportions give the book's thickness against its height (spines are 192px
+        # at full height). A spine photographed at an angle comes out squeezed, so never go much
+        # thinner than the page count suggests.
+        width = max(round(real * 192 * height), round(width * .6), 10)
+    return width, height
+
+
+def book_html(b):
+    kind = b["kind"]
+    width, height = book_size(b)
+    real = b.get("real")
+    old = b["year"].isdigit() and int(b["year"]) < 1960
+    face = "serif" if old else ("caps" if h(b["id"], "f") % 5 < 2 else "sans")
+    serif = face == "serif"
+    order = " af" if h(b["id"], "o") % 5 < 2 else ""
+    pub = imprint(b.get("publisher", "")) if kind != "cloth" else ""
+    pub_html = f'<span class="pub"><span class="mark">{esc(pub.upper())}</span></span>' if pub else ""
+    paint = f'url(spines/real/{b["id"]}.jpg) 0 0/100% 100%,{b["paint"][2]}' if real else b["paint"][0]
+    creases = f';--cx:{h(b["id"], "x") % 60}px;--cy:{h(b["id"], "y") % 300}px' if kind in ("pb", "mm") else ""
+    year = f'<span class="y">{esc(b["year"])}</span>' if b["year"] else ""
+    label = f'{b["title"]} by {b["author"]}' + (f', {b["year"]}' if b["year"] else "")
+    title = b["title"] if serif else b["title"].upper()
+    author = last_name(b["author"]) if serif else last_name(b["author"]).upper()
+    return (
+        f'<button class="book {face} {kind}{order}{" real" if real else ""}" type="button" data-id="{esc(b["id"])}" '
+        f'style="--w:{width};--hf:{height:.2f};--bg:{paint};--ink:{b["paint"][1]}{creases}" aria-label="{esc(label)}">'
+        f'<span class="title"><span class="fit" data-max="18">{esc(title)}</span></span>'
+        f'<span class="auth"><span class="fit" data-max="11" data-lines="1">{esc(author)}</span></span>'
+        f'{pub_html}'
+        f'<span class="slip" aria-hidden="true"><b>{esc(b["title"])}</b><span>{esc(b["author"])}</span>{year}</span>'
+        f'</button>'
+    )
 
 
 # ---------------------------------------------------------------- main
@@ -654,11 +683,11 @@ def book_row(book_id, title, author, isbn, year, orig, read, pages, binding="", 
     }
 
 
-def csv_rows(path):
+def csv_rows(path, shelf="read"):
     rows = []
     with open(path, newline="", encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
-            if (r.get("Exclusive Shelf") or "").strip() != "read" or not wanted(r.get("My Rating")):
+            if (r.get("Exclusive Shelf") or "").strip() != shelf or (shelf == "read" and not wanted(r.get("My Rating"))):
                 continue
             rows.append(book_row(
                 r["Book Id"], r["Title"], r.get("Author"), clean_isbn(r.get("ISBN13")) or clean_isbn(r.get("ISBN")),
@@ -667,11 +696,11 @@ def csv_rows(path):
     return rows
 
 
-def rss_rows(user=GOODREADS_USER):
-    """Every book on the "read" shelf, from its RSS feed, page by page."""
+def rss_rows(user=GOODREADS_USER, shelf="read"):
+    """Every book on a shelf ("read" unless told otherwise), from its RSS feed, page by page."""
     rows, seen = [], set()
     for page in range(1, 60):
-        root = ET.fromstring(get(RSS.format(user=user, page=page)))
+        root = ET.fromstring(get(RSS.format(user=user, shelf=shelf, page=page)))
         items = root.findall("./channel/item")
         new = [it for it in items if (it.findtext("book_id") or "").strip() not in seen]
         if not new:
@@ -679,7 +708,7 @@ def rss_rows(user=GOODREADS_USER):
         for it in new:
             text = lambda tag: (it.findtext(tag) or "").strip()
             seen.add(text("book_id"))
-            if not wanted(text("user_rating")):
+            if shelf == "read" and not wanted(text("user_rating")):
                 continue
             read = text("user_read_at")
             read = email.utils.parsedate_to_datetime(read) if read else None
@@ -723,18 +752,18 @@ def main():
         path = Path(args[0]).expanduser()
         if not path.exists():
             sys.exit(f"No Goodreads export at {path}. Export it from Goodreads: My Books -> Import and export.")
-        rows = csv_rows(path)
+        rows, reading = csv_rows(path), csv_rows(path, READING)
         # Remember each edition's binding and publisher: the RSS feed doesn't carry them.
-        for r in rows:
+        for r in rows + reading:
             if r["binding"] or r["publisher"]:
                 cache.setdefault(r["id"], {})["edition"] = {"binding": r["binding"], "publisher": r["publisher"]}
         save()
     else:
         try:
-            rows = rss_rows()
+            rows, reading = rss_rows(), rss_rows(shelf=READING)
         except (OSError, ET.ParseError) as e:
             sys.exit(f"Couldn't read the Goodreads RSS feed ({e}). Is the profile visible to anyone? Nothing was changed.")
-        for r in rows:
+        for r in rows + reading:
             ed = cache.get(r["id"], {}).get("edition")
             if ed is None and r["isbn"]:
                 try:
@@ -746,7 +775,9 @@ def main():
                     cache.setdefault(r["id"], {})["edition"] = ed
                     save()
             r.update(ed or {})
-    books = merge_editions(rows)
+    books = [b for b in merge_editions(rows) if not cache.get(b["id"], {}).get("hide")]
+    shelved = {b["id"] for b in books}
+    reading = [b for b in merge_editions(reading) if b["id"] not in shelved and not cache.get(b["id"], {}).get("hide")]
 
     # A failed or partial fetch must never empty the shelves.
     m = re.search(r'<script id="books" type="application/json">(.*?)</script>', PAGE.read_text(), re.S)
@@ -756,9 +787,9 @@ def main():
                  "Not writing anything; run with --force if that's right.")
     COVERS.mkdir(parents=True, exist_ok=True)
 
-    for i, b in enumerate(books, 1):
+    for i, b in enumerate(books + reading, 1):
         if b["id"] not in cache or "ddc" not in cache[b["id"]]:
-            print(f"[{i}/{len(books)}] {b['title']}")
+            print(f"[{i}/{len(books) + len(reading)}] {b['title']}")
             try:
                 fresh = fetch_book(b)
             except Exception as e:  # noqa: BLE001
@@ -831,17 +862,20 @@ def main():
         b["cutter"] = cutter(re.split(r"\s*(?:&|,|\band\b)\s*", b["author"])[0])
         b["call"] = f'{b["ddc"]} {b["cutter"]}'.strip()
         b["shelf"] = (f'{b["ddc"][:2]}0 {DIVISIONS.get(b["ddc"][:2] + "0", "")}' if b["ddc"] else "Awaiting classification")
+    for b in reading:  # on the table, not yet shelved
+        b["shelf"], b["call"] = "Currently reading", ""
 
-    keep = {f'{b["id"]}.jpg' for b in books if b["cover"]}
+    keep = {f'{b["id"]}.jpg' for b in books + reading if b["cover"]}
     for f in [*COVERS.glob("*.jpg"), *SPINES.glob("*.jpg")]:
         if f.name not in keep:
             f.unlink()
 
     fields = ("title", "series", "author", "year", "read", "summary", "cover", "spine", "call", "shelf")
-    data = {b["id"]: {k: b[k] for k in fields} for b in books}
+    data = {b["id"]: {k: b[k] for k in fields} for b in books + reading}
     page = PAGE.read_text()
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: f"{START}\n{shelf_html(books)}\n{END}", page, flags=re.S)
+    page = re.sub(re.escape(RSTART) + r".*?" + re.escape(REND), lambda _: f"{RSTART}\n{stack_html(reading)}\n{REND}", page, flags=re.S)
     page = re.sub(re.escape(DSTART) + r".*?" + re.escape(DEND),
                   lambda _: f'{DSTART}\n<script id="books" type="application/json">{blob}</script>\n{DEND}', page, flags=re.S)
     PAGE.write_text(page)

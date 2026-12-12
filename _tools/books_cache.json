@@ -225,6 +225,11 @@
     0.006
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   14,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#1e2e36",
@@ -1667,6 +1672,11 @@
     0.002
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   66,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#101010",
@@ -2093,6 +2103,11 @@
     "#b2aba5",
     0.002
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   96,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -2522,6 +2537,140 @@
   ],
   "year": "1600"
  },
+ "13049569": {
+  "author_kind": "American journalist and author (born 1935) | Robert Allan Caro is an American journalist and author known for his biographies of United States public figures Robert Moses and Lyndon B.",
+  "cover": "https://covers.openlibrary.org/b/id/12869926-L.jpg",
+  "ddc": [
+   "973.923092"
+  ],
+  "description": "Continues Johnson's career from the 1960 elections through his vice presidency to the first months of his presidency.",
+  "edition": {
+   "binding": "Hardcover",
+   "publisher": "Knopf"
+  },
+  "kind": "",
+  "pages": 712,
+  "palette": [
+   [
+    "#767375",
+    0.262
+   ],
+   [
+    "#4d4543",
+    0.212
+   ],
+   [
+    "#b1a09e",
+    0.139
+   ],
+   [
+    "#6b5752",
+    0.101
+   ],
+   [
+    "#988786",
+    0.072
+   ],
+   [
+    "#342b29",
+    0.067
+   ],
+   [
+    "#2b2522",
+    0.043
+   ],
+   [
+    "#c7b4b1",
+    0.037
+   ],
+   [
+    "#3c322e",
+    0.016
+   ],
+   [
+    "#71615d",
+    0.012
+   ],
+   [
+    "#5c5e62",
+    0.012
+   ],
+   [
+    "#808a94",
+    0.007
+   ],
+   [
+    "#5d6167",
+    0.006
+   ],
+   [
+    "#986153",
+    0.005
+   ],
+   [
+    "#cdc5c6",
+    0.003
+   ],
+   [
+    "#965543",
+    0.003
+   ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   144,
+   600
+  ],
+  "source": "openlibrary",
+  "strip": [
+   "#958482",
+   "#897875",
+   "#80716f",
+   "#756665",
+   "#736463",
+   "#7a6a69",
+   "#71615f",
+   "#635654",
+   "#6f615f",
+   "#877673",
+   "#998886",
+   "#a08e8d",
+   "#a79593",
+   "#a18f8d",
+   "#3e3231",
+   "#2d2423",
+   "#2e2523",
+   "#2f2623",
+   "#2f2623",
+   "#2f2826",
+   "#2f2a27",
+   "#302b28",
+   "#322c29",
+   "#342d2b",
+   "#36312e",
+   "#3b3736",
+   "#3e3a39",
+   "#484647",
+   "#655c58",
+   "#463e3c",
+   "#3f3634",
+   "#413936"
+  ],
+  "subjects": [
+   "Politics and government",
+   "United states, politics and government, 1963-1969",
+   "Johnson, lyndon b. (lyndon baines), 1908-1973",
+   "United states, politics and government, 1961-1963",
+   "nyt:combined-print-and-e-book-nonfiction=2012-05-20",
+   "New York Times bestseller",
+   "Presidents, united states",
+   "United states, politics and government, 1953-1961",
+   "New York Times reviewed",
+   "Presidents",
+   "Biography"
+  ],
+  "year": "1999"
+ },
  "13079982": {
   "author_kind": "American writer (1920–2012) | Ray Douglas Bradbury was an American author and screenwriter.",
   "color": "#ce613a",
@@ -2823,6 +2972,11 @@
     "#ddd7ae",
     0.008
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   62,
+   600
   ],
   "section": "649.1",
   "source": "openlibrary",
@@ -3213,6 +3367,11 @@
     0.014
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   47,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#dfd9d9",
@@ -3263,6 +3422,100 @@
    "Hábitos alimenticios"
   ],
   "year": "2012"
+ },
+ "1375": {
+  "author_kind": "Ancient Greek poet | Homer was an ancient Greek poet who is traditionally credited as the author of the Iliad and the Odyssey, two epic poems that are foundational works of ancient Greek literature.",
+  "cover": "https://covers.openlibrary.org/b/id/111898-L.jpg",
+  "ddc": [],
+  "description": "",
+  "edition": {
+   "binding": "Paperback",
+   "publisher": "Penguin Classics"
+  },
+  "kind": "",
+  "pages": 0,
+  "palette": [
+   [
+    "#e1cfb7",
+    0.299
+   ],
+   [
+    "#cbb2a0",
+    0.216
+   ],
+   [
+    "#7b6b6a",
+    0.185
+   ],
+   [
+    "#9d817a",
+    0.122
+   ],
+   [
+    "#aca19c",
+    0.083
+   ],
+   [
+    "#ebdac2",
+    0.061
+   ],
+   [
+    "#b19588",
+    0.029
+   ],
+   [
+    "#f0e0c5",
+    0.002
+   ],
+   [
+    "#6e5f5e",
+    0.002
+   ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   117,
+   600
+  ],
+  "source": "openlibrary",
+  "strip": [
+   "#ddc9b2",
+   "#ac9084",
+   "#96726c",
+   "#b49185",
+   "#c7aa9a",
+   "#cbb29f",
+   "#b9998b",
+   "#a27e75",
+   "#b08d82",
+   "#d2baa6",
+   "#e0ccb4",
+   "#bc9d8f",
+   "#b18f82",
+   "#aa867b",
+   "#a98479",
+   "#c2a594",
+   "#b49588",
+   "#80706b",
+   "#776868",
+   "#807272",
+   "#7e6f6f",
+   "#716262",
+   "#8a7e7d",
+   "#9b9190",
+   "#8f8382",
+   "#756465",
+   "#a99b93",
+   "#e8d6bc",
+   "#e2d0b7",
+   "#e6d3ba",
+   "#dac8b0",
+   "#e4d4c1"
+  ],
+  "subjects": [
+   "British and irish fiction (fictional works by one author)"
+  ],
+  "year": "1999"
  },
  "1381": {
   "author_kind": "Ancient Greek poet | Homer was an ancient Greek poet who is traditionally credited as the author of the Iliad and the Odyssey, two epic poems that are foundational works of ancient Greek literature.",
@@ -3351,6 +3604,11 @@
     "#543c40",
     0.009
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   116,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -3510,6 +3768,11 @@
     0.006
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   39,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#fffaf7",
@@ -3638,6 +3901,11 @@
     "#c82b24",
     0.002
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   59,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -4033,6 +4301,11 @@
     "#6e645d",
     0.005
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   23,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -4637,6 +4910,11 @@
     "#335860",
     0.001
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   46,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -5297,6 +5575,11 @@
     0.003
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   87,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#b77560",
@@ -5399,6 +5682,11 @@
     "#413e31",
     0.002
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   75,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -5812,6 +6100,11 @@
     0.001
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   62,
+   600
+  ],
   "source": "openlibrary",
   "strip": [
    "#4e6673",
@@ -5907,6 +6200,11 @@
     "#c05134",
     0.002
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   60,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -6066,6 +6364,11 @@
     0.002
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   40,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#edd9cb",
@@ -6198,6 +6501,11 @@
     "#dc843b",
     0.013
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   77,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -6583,11 +6891,175 @@
   },
   "kind": "",
   "pages": 288,
+  "real_mtime": 1797039729,
+  "real_size": [
+   38,
+   600
+  ],
   "source": "openlibrary",
   "subjects": [
    "Economics"
   ],
   "year": "2024"
+ },
+ "20186": {
+  "author_kind": "American political scientist and anthropologist (1936–2024) | James Campbell Scott was an American political scientist and anthropologist specializing in comparative politics.",
+  "cover": "https://covers.openlibrary.org/b/id/12242192-L.jpg",
+  "ddc": [
+   "338.9"
+  ],
+  "description": "Seeing Like a State: How Certain Schemes to Improve the Human Condition Have Failed is a book by James C. Scott critical of a system of beliefs he calls high modernism, that centers on governments' overconfidence in the ability to design and operate society in accordance with purported scientific laws.",
+  "edition": {
+   "binding": "Paperback",
+   "publisher": "Yale University Press"
+  },
+  "kind": "non-fiction book by james c. scott | seeing like a state: how certain schemes to improve the human condition have failed is a book by james c.",
+  "pages": 454,
+  "palette": [
+   [
+    "#717a9e",
+    0.221
+   ],
+   [
+    "#9b9784",
+    0.196
+   ],
+   [
+    "#7f817f",
+    0.118
+   ],
+   [
+    "#435783",
+    0.097
+   ],
+   [
+    "#d7d6d2",
+    0.093
+   ],
+   [
+    "#586895",
+    0.088
+   ],
+   [
+    "#aaaba9",
+    0.071
+   ],
+   [
+    "#556489",
+    0.034
+   ],
+   [
+    "#adb5c8",
+    0.02
+   ],
+   [
+    "#c6c4b9",
+    0.017
+   ],
+   [
+    "#244679",
+    0.013
+   ],
+   [
+    "#8995ae",
+    0.009
+   ],
+   [
+    "#bcc3d2",
+    0.009
+   ],
+   [
+    "#4b5e90",
+    0.006
+   ],
+   [
+    "#918c7c",
+    0.006
+   ],
+   [
+    "#c0beb2",
+    0.002
+   ]
+  ],
+  "real_mtime": 1797038298,
+  "real_size": [
+   95,
+   600
+  ],
+  "source": "wikipedia",
+  "strip": [
+   "#74787b",
+   "#717a8e",
+   "#55668b",
+   "#465c8c",
+   "#596895",
+   "#566695",
+   "#7a808f",
+   "#8a8c86",
+   "#9a9785",
+   "#9b9885",
+   "#9b9885",
+   "#97948d",
+   "#7c829c",
+   "#747da5",
+   "#858db0",
+   "#7b88ac",
+   "#7986aa",
+   "#8590a7",
+   "#adac9f",
+   "#b0ae9f",
+   "#afaa9b",
+   "#b5b0a3",
+   "#b3afa1",
+   "#b2afa0",
+   "#afad9e",
+   "#afac9c",
+   "#b2afa4",
+   "#a8a8a4",
+   "#8c8c8e",
+   "#959697",
+   "#898d9b",
+   "#5c6277"
+  ],
+  "subjects": [
+   "Central planning",
+   "Social engineering",
+   "Social aspects of Central planning",
+   "Social aspects",
+   "Authoritarianism",
+   "Long Now Manual for Civilization",
+   "Social problems",
+   "Human services",
+   "POLITICAL SCIENCE",
+   "Public Policy",
+   "BUSINESS & ECONOMICS",
+   "Government & Business",
+   "Development",
+   "Business Development",
+   "Structural Adjustment",
+   "General",
+   "Pays en développement",
+   "Pays de l'Est",
+   "Economie dirigée",
+   "Régimes totalitaires",
+   "Aspects sociaux",
+   "Autoritarisme",
+   "Planeconomie",
+   "Utopieën",
+   "Maatschappijverbetering",
+   "PLANEJAMENTO ECONÔMICO (ASPECTOS SOCIAIS)",
+   "AUTORITARISMO (SISTEMAS DE GOVERNO)",
+   "ANTROPOLOGIA CULTURAL E SOCIAL",
+   "PLANEJAMENTO TERRITORIAL (AVALIAÇÃO)",
+   "Planification économique",
+   "Aspect social",
+   "Ingénierie sociale",
+   "Economic assistance, Domestic",
+   "Economic policy",
+   "Economic development",
+   "State, The"
+  ],
+  "year": "1998"
  },
  "203638092": {
   "author_kind": "English actor and writer | Daisy May Cooper is an English actress, comedian and writer.",
@@ -6781,6 +7253,11 @@
     "#d88567",
     0.015
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   69,
+   600
   ],
   "section": "338.762",
   "source": "openlibrary",
@@ -7350,6 +7827,11 @@
     "#b4c0c7",
     0.001
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   18,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -8115,6 +8597,11 @@
     0.001
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   40,
+   600
+  ],
   "source": "openlibrary",
   "strip": [
    "#f8ede6",
@@ -8345,6 +8832,11 @@
     0.017
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   63,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#4c2c23",
@@ -8506,6 +8998,11 @@
     0.002
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   48,
+   600
+  ],
   "source": "openlibrary",
   "strip": [
    "#271619",
@@ -8657,6 +9154,11 @@
     "#7d9351",
     0.003
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   40,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -9354,6 +9856,11 @@
     0.002
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   39,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#ffffff",
@@ -9766,6 +10273,11 @@
     "#2e3027",
     0.003
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   90,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -10181,6 +10693,11 @@
     0.012
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   67,
+   600
+  ],
   "source": "openlibrary",
   "strip": [
    "#e2dedc",
@@ -10553,6 +11070,11 @@
     "#2f302b",
     0.002
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   36,
+   600
   ],
   "section": "338.762",
   "source": "openlibrary",
@@ -10956,6 +11478,11 @@
     0.002
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   74,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#ebe7db",
@@ -11352,6 +11879,11 @@
     0.001
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   77,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#5a4869",
@@ -11648,6 +12180,11 @@
     0.009
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   57,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#cae3f3",
@@ -11826,6 +12363,7 @@
    "binding": "Hardcover",
    "publisher": "One World"
   },
+  "hide": true,
   "kind": "2019 nonfiction book by ibram x. kendi | how to be an antiracist is a 2019 nonfiction book by american author and historian ibram x.",
   "pages": 320,
   "palette": [
@@ -11969,6 +12507,129 @@
    "Race awareness",
    "Racism",
    "Personal memoirs"
+  ],
+  "year": "2019"
+ },
+ "40536236": {
+  "author_kind": "Australian-American journal editor and author | Christina Thompson is best known for her book Sea People: The Puzzle of Polynesia, which won the 2020 Australian Prime Minister's Literary Award for Nonfiction.",
+  "cover": "https://covers.openlibrary.org/b/id/9919240-L.jpg",
+  "ddc": [],
+  "description": "",
+  "edition": {
+   "binding": "Hardcover",
+   "publisher": "Harper"
+  },
+  "kind": "",
+  "pages": 384,
+  "palette": [
+   [
+    "#dedad3",
+    0.38
+   ],
+   [
+    "#d7c9b6",
+    0.118
+   ],
+   [
+    "#a7b0aa",
+    0.067
+   ],
+   [
+    "#051847",
+    0.064
+   ],
+   [
+    "#cfb9a1",
+    0.039
+   ],
+   [
+    "#7a9ea3",
+    0.037
+   ],
+   [
+    "#737f79",
+    0.03
+   ],
+   [
+    "#16466b",
+    0.03
+   ],
+   [
+    "#b7cac9",
+    0.028
+   ],
+   [
+    "#0c1524",
+    0.024
+   ],
+   [
+    "#507076",
+    0.023
+   ],
+   [
+    "#39506a",
+    0.022
+   ],
+   [
+    "#b1c2ba",
+    0.016
+   ],
+   [
+    "#46491d",
+    0.014
+   ],
+   [
+    "#3f504c",
+    0.013
+   ],
+   [
+    "#a89d81",
+    0.009
+   ]
+  ],
+  "source": "openlibrary",
+  "strip": [
+   "#d7bda2",
+   "#d9c3aa",
+   "#d3bfab",
+   "#e2d2bf",
+   "#e9daca",
+   "#ecddd0",
+   "#d5d1c8",
+   "#d3d1c8",
+   "#e3d9ce",
+   "#dcd2c7",
+   "#dcd3c7",
+   "#ddd3c7",
+   "#ddd3c6",
+   "#dbd0c2",
+   "#cfc4b3",
+   "#cbbfac",
+   "#cfbea9",
+   "#adafa6",
+   "#65848f",
+   "#548694",
+   "#94b4b1",
+   "#b3c5be",
+   "#9ab3b3",
+   "#809fa2",
+   "#7b9686",
+   "#87956c",
+   "#959669",
+   "#4f656c",
+   "#0c395d",
+   "#193558",
+   "#0d1a40",
+   "#01052f"
+  ],
+  "subjects": [
+   "Polynesia, history",
+   "Polynesians",
+   "History",
+   "Navigation",
+   "Discovery and exploration",
+   "Migrations",
+   "HISTORY / Oceania"
   ],
   "year": "2019"
  },
@@ -12358,6 +13019,11 @@
     0.019
    ]
   ],
+  "real_mtime": 1797038064,
+  "real_size": [
+   61,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#c6464f",
@@ -12514,6 +13180,11 @@
     0.014
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   43,
+   600
+  ],
   "section": "808.02",
   "source": "wikipedia",
   "strip": [
@@ -12634,6 +13305,11 @@
     "#bac1bd",
     0.001
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   102,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -12765,6 +13441,11 @@
     "#8c7f62",
     0.012
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   121,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -12923,6 +13604,11 @@
     "#928f91",
     0.005
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   70,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -13235,6 +13921,11 @@
     "#4c5860",
     0.002
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   63,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -13665,6 +14356,11 @@
     0.002
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   37,
+   600
+  ],
   "section": "338.761",
   "source": "wikipedia",
   "strip": [
@@ -13791,6 +14487,11 @@
     "#0b2124",
     0.003
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   66,
+   600
   ],
   "section": "796.352",
   "source": "openlibrary",
@@ -14597,6 +15298,11 @@
     0.003
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   32,
+   600
+  ],
   "section": "338.762",
   "source": "wikipedia",
   "strip": [
@@ -14708,6 +15414,11 @@
     "#cac5be",
     0.002
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   38,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -15330,6 +16041,11 @@
     0.141
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   30,
+   600
+  ],
   "section": "362.5",
   "source": "wikipedia",
   "strip": [
@@ -15571,6 +16287,11 @@
    "publisher": "Penguin Press"
   },
   "kind": "",
+  "real_mtime": 1797039729,
+  "real_size": [
+   50,
+   600
+  ],
   "section": "338.04",
   "source": "openlibrary",
   "subjects": []
@@ -16362,6 +17083,11 @@
     0.003
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   32,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#010003",
@@ -16651,6 +17377,11 @@
     "#a7a8b5",
     0.016
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   70,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -17174,6 +17905,11 @@
     0.005
    ]
   ],
+  "real_mtime": 1797038396,
+  "real_size": [
+   79,
+   600
+  ],
   "source": "openlibrary",
   "strip": [
    "#f49661",
@@ -17336,6 +18072,11 @@
     0.001
    ]
   ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   93,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#d2bb9c",
@@ -17420,6 +18161,11 @@
     "#2c3321",
     0.005
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   66,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -18099,6 +18845,11 @@
     "#fffbf1",
     0.001
    ]
+  ],
+  "real_mtime": 1797039729,
+  "real_size": [
+   57,
+   600
   ],
   "source": "openlibrary",
   "strip": [
