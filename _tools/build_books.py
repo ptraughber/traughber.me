@@ -33,6 +33,7 @@ To fix a book, edit its entry in _tools/books_cache.json and run the script agai
   "author_override"  the author's name, when Goodreads has it garbled
   "year_override"    the year first published, when Goodreads has it wrong
   "hide"         true to leave the book off the shelves
+  "face"         true to stand the book face-out, its cover showing instead of its spine
 
 Jekyll (GitHub Pages) skips folders starting with "_", so this script is not published.
 """
@@ -578,6 +579,9 @@ def book_size(b):
     per, extra, lo, spread = {"hc": (15, 16, .92, 9), "pb": (16, 12, .81, 8), "mm": (19, 10, .70, 5)}.get(kind, (15, 14, .86, 12))
     width = max(18, min(64, round(extra + pages / per)))
     height = lo + (h(b["id"], "h") % spread) / 100
+    if b.get("face"):
+        # Standing face-out: as wide as its cover is, at the book's height.
+        return max(round(b["face"] * 192 * height), 60), height
     real = b.get("real")
     if real:
         # The photo's own proportions give the book's thickness against its height (spines are 192px
@@ -598,13 +602,15 @@ def book_html(b):
     pub = imprint(b.get("publisher", "")) if kind != "cloth" else ""
     pub_html = f'<span class="pub"><span class="mark">{esc(pub.upper())}</span></span>' if pub else ""
     paint = f'url(spines/real/{b["id"]}.jpg) 0 0/100% 100%,{b["paint"][2]}' if real else b["paint"][0]
+    if b.get("face"):
+        paint = f'url(covers/{b["id"]}.jpg) 0 0/100% 100%,{b["paint"][2]}'
     creases = f';--cx:{h(b["id"], "x") % 60}px;--cy:{h(b["id"], "y") % 300}px' if kind in ("pb", "mm") else ""
     year = f'<span class="y">{esc(b["year"])}</span>' if b["year"] else ""
     label = f'{b["title"]} by {b["author"]}' + (f', {b["year"]}' if b["year"] else "")
     title = b["title"] if serif else b["title"].upper()
     author = last_name(b["author"]) if serif else last_name(b["author"]).upper()
     return (
-        f'<button class="book {face} {kind}{order}{" real" if real else ""}" type="button" data-id="{esc(b["id"])}" '
+        f'<button class="book {face} {kind}{order}{" real" if real else ""}{" face" if b.get("face") else ""}" type="button" data-id="{esc(b["id"])}" '
         f'style="--w:{width};--hf:{height:.2f};--bg:{paint};--ink:{b["paint"][1]}{creases}" aria-label="{esc(label)}">'
         f'<span class="title"><span class="fit" data-max="18">{esc(title)}</span></span>'
         f'<span class="auth"><span class="fit" data-max="11" data-lines="1">{esc(author)}</span></span>'
@@ -857,6 +863,15 @@ def main():
             b["real"] = w / hh
             if b["kind"] == "cloth":
                 b["kind"] = "hc"
+        # Face-out: the cover itself stands on the shelf, so its proportions are needed too.
+        b["face"] = None
+        cover = COVERS / f'{b["id"]}.jpg'
+        if info.get("face") and b["cover"] and cover.exists():
+            if info.get("cover_size") is None or info.get("cover_mtime") != int(cover.stat().st_mtime):
+                info["cover_size"], info["cover_mtime"] = list(image_size(cover)), int(cover.stat().st_mtime)
+                save()
+            w, hh = info["cover_size"]
+            b["face"] = w / hh
         b["spine"] = b["paint"][2]
         b["ddc"] = classify(b, info)
         b["cutter"] = cutter(re.split(r"\s*(?:&|,|\band\b)\s*", b["author"])[0])

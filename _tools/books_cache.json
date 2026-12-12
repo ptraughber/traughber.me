@@ -799,6 +799,11 @@
     0.006
    ]
   ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   129,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#301512",
@@ -1471,6 +1476,11 @@
  "1111": {
   "author_kind": "American journalist and author (born 1935) | Robert Allan Caro is an American journalist and author known for his biographies of United States public figures Robert Moses and Lyndon B.",
   "cover": "https://covers.openlibrary.org/b/id/253659-L.jpg",
+  "cover_mtime": 1797017147,
+  "cover_size": [
+   322,
+   480
+  ],
   "ddc": [
    "974.7040924"
   ],
@@ -1479,6 +1489,7 @@
    "binding": "Paperback",
    "publisher": "Vintage Books"
   },
+  "face": true,
   "kind": "1974 biography of robert moses by robert caro | the power broker: robert moses and the fall of new york is a 1974 biography of robert moses by robert caro.",
   "pages": 1263,
   "palette": [
@@ -2363,6 +2374,11 @@
     0.019
    ]
   ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   38,
+   600
+  ],
   "source": "openlibrary",
   "strip": [
    "#4f56b4",
@@ -3103,6 +3119,11 @@
     "#a76b48",
     0.02
    ]
+  ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   36,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -3970,6 +3991,126 @@
   ],
   "year": "2001"
  },
+ "1526462": {
+  "author_kind": "American singer and songwriter (1949–2020) | Doak Snead was an American singer and songwriter.",
+  "cover": "https://covers.openlibrary.org/b/id/3994226-L.jpg",
+  "ddc": [
+   "712.5"
+  ],
+  "description": "",
+  "edition": {
+   "binding": "Hardcover",
+   "publisher": "Burford Books"
+  },
+  "kind": "",
+  "pages": 242,
+  "palette": [
+   [
+    "#d9dadf",
+    0.529
+   ],
+   [
+    "#717f3b",
+    0.084
+   ],
+   [
+    "#a8acb1",
+    0.074
+   ],
+   [
+    "#757c7b",
+    0.064
+   ],
+   [
+    "#3e4826",
+    0.056
+   ],
+   [
+    "#4a5336",
+    0.043
+   ],
+   [
+    "#819245",
+    0.029
+   ],
+   [
+    "#b6c9cc",
+    0.021
+   ],
+   [
+    "#8a979e",
+    0.02
+   ],
+   [
+    "#b9bdc3",
+    0.017
+   ],
+   [
+    "#7e8892",
+    0.012
+   ],
+   [
+    "#738a2b",
+    0.012
+   ],
+   [
+    "#5a6739",
+    0.01
+   ],
+   [
+    "#55642c",
+    0.009
+   ],
+   [
+    "#c3bcbc",
+    0.009
+   ],
+   [
+    "#c6c2bf",
+    0.005
+   ]
+  ],
+  "source": "openlibrary",
+  "strip": [
+   "#dcdce0",
+   "#dfdfe4",
+   "#cfcfd4",
+   "#c0c1c6",
+   "#cfd7df",
+   "#b0bcc4",
+   "#afb4bc",
+   "#bdccd0",
+   "#a1bcc0",
+   "#8796a0",
+   "#757987",
+   "#656e5b",
+   "#4f5c33",
+   "#45512d",
+   "#373f2a",
+   "#484f36",
+   "#4c5b29",
+   "#778c30",
+   "#708727",
+   "#a1ac7d",
+   "#cacbd3",
+   "#d6d7dc",
+   "#dedfe4",
+   "#dddee3",
+   "#dddee3",
+   "#dedfe4",
+   "#dedfe4",
+   "#dedfe4",
+   "#dcdbe1",
+   "#dddde3",
+   "#dedfe5",
+   "#dddee3"
+  ],
+  "subjects": [
+   "Golf courses",
+   "Design and construction"
+  ],
+  "year": "1992"
+ },
  "15801034": {
   "author_kind": "American investigative journalist (born 1943) | Robert Upshur Woodward is an American investigative journalist.",
   "cover": "https://covers.openlibrary.org/b/id/8101608-L.jpg",
@@ -4761,6 +4902,11 @@
   },
   "kind": "",
   "pages": 0,
+  "real_mtime": 1797041808,
+  "real_size": [
+   26,
+   600
+  ],
   "section": "530.092",
   "source": "openlibrary",
   "subjects": [],
@@ -5031,6 +5177,11 @@
     "#eaeff1",
     0.001
    ]
+  ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   26,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -6716,6 +6867,11 @@
     0.008
    ]
   ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   95,
+   600
+  ],
   "section": "973.92",
   "source": "openlibrary",
   "strip": [
@@ -7138,6 +7294,11 @@
     0.003
    ]
   ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   96,
+   600
+  ],
   "section": "930",
   "source": "openlibrary",
   "strip": [
@@ -7316,6 +7477,11 @@
     "#000000",
     1.0
    ]
+  ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   181,
+   600
   ],
   "source": "wikipedia",
   "strip": [
@@ -7654,12 +7820,18 @@
  "2211660": {
   "author_kind": "",
   "cover": "https://covers.openlibrary.org/b/id/938659-L.jpg",
+  "cover_mtime": 1797017147,
+  "cover_size": [
+   388,
+   480
+  ],
   "ddc": [],
   "description": "\"Conrad Buff and Donald Hensman had a remarkable career that began at the University of Southern California School of Architecture in Los Angeles - where they first met and later taught - and continued for more than four decades. It spanned the Case Study House program, in which they participated, the social upheavals and the style of the 1960s, building code changes in the 1970s, and the pressures of fame in the 1980s and 1990s. Their vitally important contribution to California Modernism is completely documented here and includes a full chronology for the first time.\"--BOOK JACKET.",
   "edition": {
    "binding": "Hardcover",
    "publisher": "Princeton Architectural Press"
   },
+  "face": true,
   "kind": "",
   "pages": 256,
   "palette": [
@@ -7719,6 +7891,11 @@
     "#6b342c",
     0.001
    ]
+  ],
+  "real_mtime": 1797041268,
+  "real_size": [
+   43,
+   600
   ],
   "section": "720.92",
   "source": "openlibrary",
@@ -8048,6 +8225,11 @@
     "#f0eff0",
     0.001
    ]
+  ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   66,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -10567,6 +10749,11 @@
     0.012
    ]
   ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   38,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#325786",
@@ -10914,6 +11101,11 @@
     "#171a72",
     0.007
    ]
+  ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   38,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -11339,6 +11531,11 @@
     0.025
    ]
   ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   61,
+   600
+  ],
   "source": "openlibrary",
   "strip": [
    "#1f3340",
@@ -11609,6 +11806,11 @@
     "#f5dad1",
     0.017
    ]
+  ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   71,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -13103,6 +13305,133 @@
   ],
   "year": "1997"
  },
+ "428515": {
+  "author_kind": "British Army general (1917–2001) | Major-General David Lanyon Lloyd Owen, was a British Army officer and writer.",
+  "cover": "https://covers.openlibrary.org/b/id/428572-L.jpg",
+  "cover_mtime": 1797041930,
+  "cover_size": [
+   311,
+   480
+  ],
+  "ddc": [],
+  "description": "",
+  "edition": {
+   "binding": "Paperback",
+   "publisher": "Simon & Schuster"
+  },
+  "face": true,
+  "kind": "",
+  "pages": 288,
+  "palette": [
+   [
+    "#fcfcfb",
+    0.159
+   ],
+   [
+    "#406f46",
+    0.144
+   ],
+   [
+    "#21512b",
+    0.102
+   ],
+   [
+    "#f8f4e0",
+    0.083
+   ],
+   [
+    "#414c3d",
+    0.064
+   ],
+   [
+    "#296438",
+    0.054
+   ],
+   [
+    "#1e241c",
+    0.042
+   ],
+   [
+    "#dce0cf",
+    0.041
+   ],
+   [
+    "#353823",
+    0.039
+   ],
+   [
+    "#6f7f6d",
+    0.03
+   ],
+   [
+    "#7a9977",
+    0.029
+   ],
+   [
+    "#cbb166",
+    0.028
+   ],
+   [
+    "#eef0ef",
+    0.025
+   ],
+   [
+    "#f4ebcb",
+    0.024
+   ],
+   [
+    "#265833",
+    0.017
+   ],
+   [
+    "#a1aca0",
+    0.016
+   ]
+  ],
+  "section": "796.352",
+  "source": "openlibrary",
+  "strip": [
+   "#f0f0f0",
+   "#fdfcf6",
+   "#f3efd6",
+   "#faf8ee",
+   "#faf4e1",
+   "#f5edd0",
+   "#fbf5de",
+   "#d2d7ce",
+   "#889985",
+   "#92a290",
+   "#8fa08e",
+   "#7f8c7d",
+   "#6e776a",
+   "#7d8678",
+   "#70716a",
+   "#62625c",
+   "#66615e",
+   "#99803b",
+   "#cba02d",
+   "#d0a433",
+   "#d0a432",
+   "#b9992b",
+   "#41692b",
+   "#185a2d",
+   "#236032",
+   "#30683f",
+   "#1c5b2c",
+   "#195a2a",
+   "#a0b597",
+   "#ffffff",
+   "#d6c080",
+   "#38341f"
+  ],
+  "subjects": [
+   "History",
+   "Masters Golf Tournament",
+   "Augusta National Golf Club",
+   "Golf, tournaments"
+  ],
+  "year": "1999"
+ },
  "43205240": {
   "author_kind": "American journalist and author (born 1935) | Robert Allan Caro is an American journalist and author known for his biographies of United States public figures Robert Moses and Lyndon B.",
   "cover": "https://covers.openlibrary.org/b/id/8807459-L.jpg",
@@ -14083,6 +14412,11 @@
     0.002
    ]
   ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   59,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#191919",
@@ -14239,6 +14573,11 @@
     "#dccfae",
     0.008
    ]
+  ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   47,
+   600
   ],
   "section": "843.912",
   "source": "wikipedia",
@@ -16227,6 +16566,11 @@
     0.013
    ]
   ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   74,
+   600
+  ],
   "source": "openlibrary",
   "strip": [
    "#b6bba7",
@@ -16498,6 +16842,11 @@
     0.001
    ]
   ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   69,
+   600
+  ],
   "section": "338.761",
   "source": "openlibrary",
   "strip": [
@@ -16619,6 +16968,11 @@
     "#eb9b84",
     0.009
    ]
+  ],
+  "real_mtime": 1797041808,
+  "real_size": [
+   54,
+   600
   ],
   "section": "796.352",
   "source": "openlibrary",
@@ -18895,6 +19249,100 @@
    "Businesspeople, biography"
   ],
   "year": "2009"
+ },
+ "83533": {
+  "author_kind": "American computer scientist, author and futurist (born 1948) | Raymond Kurzweil is an American computer scientist, author, entrepreneur, futurist, and inventor.",
+  "cover": "https://covers.openlibrary.org/b/id/7343904-L.jpg",
+  "cover_mtime": 1797041935,
+  "cover_size": [
+   310,
+   480
+  ],
+  "ddc": [
+   "006.3"
+  ],
+  "description": "The Age of Spiritual Machines: When Computers Exceed Human Intelligence is a non-fiction book by inventor and futurist Ray Kurzweil about artificial intelligence and the future course of humanity. First published in hardcover on January 1, 1999, by Viking, it has received attention from The New York Times, The New York Review of Books and The Atlantic. In the book Kurzweil outlines his vision for how technology will progress during the 21st century.",
+  "edition": {
+   "binding": "Trade Paperback",
+   "publisher": "Penguin"
+  },
+  "face": true,
+  "kind": "1999 non-fiction book by ray kurzweil | the age of spiritual machines: when computers exceed human intelligence is a non-fiction book by inventor and futurist ray kurzweil about artificial intelligence and the future course of humanity.",
+  "pages": 388,
+  "palette": [
+   [
+    "#b6b6b6",
+    0.934
+   ],
+   [
+    "#818181",
+    0.039
+   ],
+   [
+    "#c3c3c3",
+    0.025
+   ],
+   [
+    "#a79480",
+    0.001
+   ]
+  ],
+  "source": "wikipedia",
+  "strip": [
+   "#bebebe",
+   "#bcbcbc",
+   "#bcbcbc",
+   "#bcbcbc",
+   "#b8b8b8",
+   "#b5b5b5",
+   "#bababa",
+   "#bababa",
+   "#bcbcbc",
+   "#bcbcbc",
+   "#bcbcbc",
+   "#bdbdbd",
+   "#aeaeae",
+   "#b1b1b1",
+   "#bebebe",
+   "#b3b3b3",
+   "#a5a5a5",
+   "#bababa",
+   "#b6b6b6",
+   "#979797",
+   "#aeaeae",
+   "#bdbdbd",
+   "#bcbcbc",
+   "#bcbcbc",
+   "#bbbbbb",
+   "#a8a8a8",
+   "#b5b5b5",
+   "#bbbbbb",
+   "#b2b2b2",
+   "#ababab",
+   "#bdbdbd",
+   "#bdbdbd"
+  ],
+  "subjects": [
+   "Artificial intelligence",
+   "Computer Technology",
+   "Computers",
+   "Nonfiction",
+   "cognition",
+   "computing",
+   "future",
+   "human intelligence",
+   "humanity",
+   "intelligent machines",
+   "prediction",
+   "technology",
+   "Kunstmatige intelligentie",
+   "Toekomstverwachtingen",
+   "Mensen",
+   "Ordinateurs",
+   "Intelligence artificielle",
+   "Spirituality"
+  ],
+  "year": "1999"
  },
  "840": {
   "author_kind": "American researcher, professor, and writer (born 1935) | Donald Arthur Norman is an American researcher, professor, and author.",
