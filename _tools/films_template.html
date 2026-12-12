@@ -115,17 +115,10 @@ a:focus-visible{outline:2px solid #ffd27a;outline-offset:3px}
     linear-gradient(#34323a,#1c1a1f 400px,#141014)}
 .sidewalk::before{content:"";position:absolute;left:0;right:0;top:10px;height:240px;background:radial-gradient(50% 100% at 50% 0,#ffd27a22,#0000 70%);pointer-events:none}
 .program{position:relative;width:min(1000px,100%);margin:0 auto;padding-top:70px}
-.program h2{font:400 22px/1.2 "Limelight";letter-spacing:.1em;color:#efe5d2;margin:0 0 4px}
-.program p{margin:0 0 22px;color:var(--muted);font-size:14px}
-.program ol{list-style:none;margin:0;padding:0;columns:3 240px;column-gap:40px;font-size:14px}
-.program li{break-inside:avoid;padding:4px 0;border-bottom:1px solid #ffffff10;display:flex;align-items:baseline;gap:8px}
-.program li a{text-decoration:none;color:#e2d9c8;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.program li a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
-.program .y{color:#7f786d;font-size:12px;flex:none}
-.program .r{margin-left:auto;flex:none;min-width:22px;text-align:center;font:600 11px/18px "Oswald";border-radius:3px;color:#d8cdb6;background:#ffffff12}
-.program .r10{background:var(--neon);color:#fff}.program .r9,.program .r8,.program .r7{background:var(--brass);color:#1b1208}
-.program .r0{background:none;color:#5f594f}
-footer{width:min(1000px,100%);margin:46px auto 0;color:#7f786d;font-size:12px}
+.rest{margin:0;text-align:center;font-size:16px;color:#d9cfbe}
+.rest a{color:#fff;text-decoration:none;border-bottom:1px solid #ff4a4a;text-shadow:0 0 10px #ff4a4a88;white-space:nowrap}
+.rest a:hover{color:#ffd9d9;border-bottom-color:#fff}
+footer{width:min(1000px,100%);margin:46px auto 0;text-align:center;color:#7f786d;font-size:12px}
 footer a{color:#b9ae9b}
 
 
@@ -195,7 +188,7 @@ footer a{color:#b9ae9b}
   <path class="red-tube" d="M0 120a40 40 0 0 1 40-40M200 120a40 40 0 0 0-40-40"/>
 </svg>
       <div class="stripes"></div>
-      <div class="band" aria-hidden="true"><p class="name">FILMS</p></div>
+      <div class="band" aria-hidden="true"><p class="name">MOVIES</p></div>
       <div class="stripes"></div>
       <div class="board"><ol aria-label="Now showing, continued">
 {{MARQUEE_LEFT}}
@@ -214,7 +207,7 @@ footer a{color:#b9ae9b}
   <path class="red-tube" d="M375 118a45 45 0 0 1 45-45M625 118a45 45 0 0 0-45-45"/>
 </g></svg>
       <div class="stripes"></div>
-      <div class="band"><h2 id="mq-h" class="name">FILMS</h2></div>
+      <div class="band"><h2 id="mq-h" class="name">MOVIES</h2></div>
       <div class="stripes"></div>
       <div class="board">
         <ol aria-label="Now showing: my favorites, rated 10 of 10">
@@ -233,7 +226,7 @@ footer a{color:#b9ae9b}
   <path class="red-tube" d="M0 120a40 40 0 0 1 40-40M200 120a40 40 0 0 0-40-40"/>
 </svg>
       <div class="stripes"></div>
-      <div class="band" aria-hidden="true"><p class="name">FILMS</p></div>
+      <div class="band" aria-hidden="true"><p class="name">MOVIES</p></div>
       <div class="stripes"></div>
       <div class="board"><ol aria-label="Now showing, continued">
 {{MARQUEE_RIGHT}}
@@ -264,21 +257,17 @@ footer a{color:#b9ae9b}
 
 <!-- around the corner: the rest of the poster cases -->
 <section class="wall" aria-labelledby="wall-h">
-  <h2 id="wall-h" class="wall-sign">Also Playing <small>{{COUNT_POSTERS}} films rated 7 to 9</small></h2>
+  <h2 id="wall-h" class="wall-sign">Also Playing <small>{{COUNT_POSTERS}} films rated 8 or 9</small></h2>
   <ul class="cases">
 {{POSTERS}}
   </ul>
 </section>
 </main>
 
-<!-- the sidewalk out front: films that aren't on the marquee or the posters -->
+<!-- the sidewalk out front: a pointer to everything else -->
 <section class="sidewalk">
   <div class="program">
-    <h2>Other movies I've rated</h2>
-    <p>A to Z, with my rating on IMDb out of 10.</p>
-    <ol>
-{{ALL}}
-    </ol>
+    <p class="rest">These are my favorites. For everything else I've watched and rated, <a href="https://www.imdb.com/user/p.4pmv6642z2ij6ru75dsbm3x2bm/ratings/">see my ratings on IMDb&nbsp;→</a></p>
     <footer>Updated {{UPDATED}} from my IMDb ratings. Posters via IMDb and Wikipedia. · <a href="/">traughber.me</a></footer>
   </div>
 </section>

@@ -10,8 +10,8 @@ Usage (from the repo root):
 
 Where each film goes:
     rated 10           the marquee
-    rated 7, 8 or 9    a poster case on the front of the theater
-    everything else    "Other movies I've rated", a plain list on the sidewalk out front
+    rated 8 or 9       a poster case on the front of the theater
+    everything else    left off; the page links to the full ratings on IMDb instead
 
 Only feature-length kinds of titles are kept (Movie, TV Movie, Video, Short); series and episodes
 are left out.
@@ -226,15 +226,6 @@ def marquee_html(films):
     return "\n".join(lines)
 
 
-def list_html(films):
-    out = []
-    for f in films:
-        r = f'<span class="r r{f["rating"]}">{f["rating"]}</span>' if f["rating"] else '<span class="r r0">–</span>'
-        out.append(f'<li><a href="https://www.imdb.com/title/{f["id"]}/">{esc(f["title"])}</a>'
-                   f' <span class="y">{esc(f["year"])}</span>{r}</li>')
-    return "\n".join(out)
-
-
 SIDE_MAX = 20  # characters; longer titles only fit on the front of the marquee
 
 
@@ -271,15 +262,13 @@ def build(paths, offline=False):
 
     by_rated = lambda f: (f["rated"], f["title"])  # noqa: E731
     marquee = sorted([f for f in shown if f["rating"] == 10], key=by_rated, reverse=True)
-    posters = sorted([f for f in shown if f["rating"] in (7, 8, 9)],
+    posters = sorted([f for f in shown if f["rating"] in (8, 9)],
                      key=lambda f: (-f["rating"], f["rated"] and -int(f["rated"].replace("-", "")) or 0, f["title"]))
-    others = sorted([f for f in shown if f["rating"] not in (7, 8, 9, 10)],
-                    key=lambda f: (sort_key_title(f["title"]), f["year"]))
 
     print(f"{len(shown)} films: {len(marquee)} on the marquee, {len(posters)} posters, "
-          f"{len(shown) - len(marquee) - len(posters)} more in the list")
+          f"{len(shown) - len(marquee) - len(posters)} left off")
     have = {}
-    for f in marquee + posters:
+    for f in posters:
         have[f["id"]] = ensure_poster(f, cache[f["id"]], offline)
         CACHE.write_text(json.dumps(cache, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
 
@@ -295,8 +284,6 @@ def build(paths, offline=False):
         "FLANK_LEFT": "\n".join(poster_html(f, have[f["id"]]) for f in flank[:2]),
         "FLANK_RIGHT": "\n".join(poster_html(f, have[f["id"]]) for f in flank[2:]),
         "POSTERS": "\n".join(poster_html(f, have[f["id"]]) for f in wall),
-        "ALL": list_html(others),
-        "COUNT_OTHER": f"{len(others)} film" + ("" if len(others) == 1 else "s"),
         "COUNT_MARQUEE": str(len(marquee)),
         "COUNT_POSTERS": str(len(posters)),
         "UPDATED": updated,
@@ -305,6 +292,12 @@ def build(paths, offline=False):
         page = page.replace("{{" + k + "}}", v)
     PAGE.parent.mkdir(parents=True, exist_ok=True)
     PAGE.write_text(page)
+    # Posters of films no longer on the page (a rating went down, or "hide") are removed.
+    keep = {f"{f['id']}.jpg" for f in posters}
+    for old in POSTERS.glob("*.jpg") if POSTERS.exists() else []:
+        if old.name not in keep:
+            old.unlink()
+            print(f"  removed poster {old.name}")
     CACHE.write_text(json.dumps(cache, indent=1, sort_keys=True, ensure_ascii=False) + "\n")
     print(f"wrote {PAGE.relative_to(ROOT)}")
 
