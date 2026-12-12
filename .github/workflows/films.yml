@@ -1,8 +1,8 @@
-# Rebuilds /films whenever a new IMDb ratings export is committed as _tools/imdb_ratings.csv.
+# Rebuilds /movies whenever a new IMDb ratings export is committed as _tools/imdb_ratings.csv.
 # To update the page: on IMDb open Your Ratings, choose Export from the ... menu, download the
 # CSV from the Exports page, and upload it over _tools/imdb_ratings.csv on GitHub (Add file ->
 # Upload files). This workflow then runs _tools/build_films.py, saves any new posters into
-# films/posters/, commits the result to main and asks GitHub Pages to publish.
+# movies/posters/, commits the result to main and asks GitHub Pages to publish.
 # It can also be run by hand from the Actions tab.
 
 name: Update films from IMDb
@@ -46,7 +46,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add films _tools/films_cache.json
+          git add movies _tools/films_cache.json
           if git diff --cached --quiet; then
             echo "The theater is already up to date."
             exit 0

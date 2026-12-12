@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild /films from an IMDb ratings export.
+"""Rebuild /movies from an IMDb ratings export.
 
 Usage (from the repo root):
     python3 _tools/build_films.py ratings.csv                # IMDb: Your Ratings -> ... -> Export
@@ -18,12 +18,12 @@ are left out.
 
 Posters: for each new film the script looks up, once, the film's Wikidata item by its IMDb id,
 follows it to the English Wikipedia article and saves that article's lead image (almost always
-the theatrical poster) to films/posters/<imdb id>.jpg. A film with no poster found gets a
+the theatrical poster) to movies/posters/<imdb id>.jpg. A film with no poster found gets a
 hand-lettered placeholder drawn by the page itself. Everything is remembered in
 _tools/films_cache.json, so later runs only look up films that are new.
 
 To fix a film, edit its entry in _tools/films_cache.json and run the script again:
-  "poster"   an image URL to use instead (also delete films/posters/<id>.jpg)
+  "poster"   an image URL to use instead (also delete movies/posters/<id>.jpg)
   "title"    the title to show, when IMDb's is not the one you want on the marquee
   "hide"     true to leave the film off the page
 
@@ -45,10 +45,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "_tools" / "films_template.html"
-PAGE = ROOT / "films" / "index.html"
-POSTERS = ROOT / "films" / "posters"
+PAGE = ROOT / "movies" / "index.html"
+POSTERS = ROOT / "movies" / "posters"
 CACHE = ROOT / "_tools" / "films_cache.json"
-UA = "traughber.me-films-builder/1.0 (+https://traughber.me/films/)"
+UA = "traughber.me-films-builder/1.0 (+https://traughber.me/movies/)"
 KINDS = {"movie", "tv movie", "video", "short", "tvmovie", "tvshort", "tvspecial", "tv special"}
 POSTER_WIDTH = 400
 
