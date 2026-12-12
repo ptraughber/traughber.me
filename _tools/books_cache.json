@@ -2474,6 +2474,11 @@
     0.001
    ]
   ],
+  "real_mtime": 1797042852,
+  "real_size": [
+   46,
+   600
+  ],
   "source": "wikipedia",
   "strip": [
    "#9d733a",
@@ -4069,6 +4074,11 @@
     "#c6c2bf",
     0.005
    ]
+  ],
+  "real_mtime": 1797042852,
+  "real_size": [
+   62,
+   600
   ],
   "source": "openlibrary",
   "strip": [
@@ -16170,6 +16180,11 @@
     "#d0863f",
     0.009
    ]
+  ],
+  "real_mtime": 1797043110,
+  "real_size": [
+   74,
+   600
   ],
   "section": "796.342",
   "source": "openlibrary",
