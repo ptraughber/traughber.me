@@ -1,0 +1,60 @@
+# Rebuilds /films whenever a new IMDb ratings export is committed as _tools/imdb_ratings.csv.
+# To update the page: on IMDb open Your Ratings, choose Export from the ... menu, download the
+# CSV from the Exports page, and upload it over _tools/imdb_ratings.csv on GitHub (Add file ->
+# Upload files). This workflow then runs _tools/build_films.py, saves any new posters into
+# films/posters/, commits the result to main and asks GitHub Pages to publish.
+# It can also be run by hand from the Actions tab.
+
+name: Update films from IMDb
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_tools/imdb_ratings.csv"
+      - "_tools/films_cache.json"
+      - "_tools/films_template.html"
+      - "_tools/build_films.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: films
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the image library used to shrink posters
+        run: python -m pip install --quiet pillow
+
+      - name: Rebuild the theater
+        run: python _tools/build_films.py _tools/imdb_ratings.csv
+
+      - name: Publish any changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add films _tools/films_cache.json
+          if git diff --cached --quiet; then
+            echo "The theater is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update films from IMDb"
+          git push
+          # Pushes made with this workflow's token may not start a Pages build on their own.
+          curl -sSf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || echo "Pages will publish on its next build."
