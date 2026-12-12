@@ -235,6 +235,27 @@ def list_html(films):
     return "\n".join(out)
 
 
+SIDE_MAX = 20  # characters; longer titles only fit on the front of the marquee
+
+
+def split_marquee(films):
+    """Share the titles out across the marquee's three faces, by length, so they run around the corners.
+
+    The side panels are each a bit under half as wide as the front. Titles keep their order on each face.
+    """
+    share = {"left": .23, "front": .54, "right": .23}
+    total = sum(len(f["title"]) + 3 for f in films) or 1
+    fill = {k: 0 for k in share}
+    faces = {k: [] for k in share}
+    for f in films:
+        n = len(f["title"]) + 3
+        options = [k for k in share if k == "front" or len(f["title"]) <= SIDE_MAX]
+        k = min(options, key=lambda k: (fill[k] + n) / (share[k] * total))
+        faces[k].append(f)
+        fill[k] += n
+    return faces["left"], faces["front"], faces["right"]
+
+
 def build(paths, offline=False):
     films = merge([read_csv(p) for p in paths])
     if not films:
@@ -266,8 +287,11 @@ def build(paths, offline=False):
     updated = datetime.now(timezone.utc).strftime("%B %-d, %Y")
     # Four posters flank the doors, two on each side; the rest line the wall around the corner.
     flank, wall = posters[:4], posters[4:]
+    mq_left, mq_front, mq_right = split_marquee(marquee)
     fills = {
-        "MARQUEE": marquee_html(marquee),
+        "MARQUEE_LEFT": marquee_html(mq_left),
+        "MARQUEE": marquee_html(mq_front),
+        "MARQUEE_RIGHT": marquee_html(mq_right),
         "FLANK_LEFT": "\n".join(poster_html(f, have[f["id"]]) for f in flank[:2]),
         "FLANK_RIGHT": "\n".join(poster_html(f, have[f["id"]]) for f in flank[2:]),
         "POSTERS": "\n".join(poster_html(f, have[f["id"]]) for f in wall),

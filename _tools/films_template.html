@@ -31,9 +31,9 @@ a:focus-visible{outline:2px solid #ffd27a;outline-offset:3px}
 
 /* ------------------------------------------------ marquee */
 .marquee{position:relative;z-index:3;margin:-14cqw auto 0;width:100%}
-.mq{display:grid;grid-template-columns:17% 1fr 17%;align-items:stretch;perspective:110cqw}
+.mq{display:grid;grid-template-columns:23% 1fr 23%;align-items:stretch;perspective:110cqw}
 .face{position:relative;display:flex;flex-direction:column;justify-content:flex-end}
-.side .board{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}
+.side .board{flex:1 0 auto;display:flex;flex-direction:column;justify-content:flex-start}
 .side.left{transform-origin:right center;transform:rotateY(-40deg)}
 .side.right{transform-origin:left center;transform:rotateY(40deg)}
 .crown,.side-crown{display:block;width:100%;height:auto;overflow:visible}
@@ -50,7 +50,7 @@ a:focus-visible{outline:2px solid #ffd27a;outline-offset:3px}
 .band{background:#080606;padding:.9cqw 0 .7cqw;text-align:center;box-shadow:inset 0 0 0 .25cqw #2a0c0d}
 .name{margin:0;font:400 6.6cqw/1 "Righteous",sans-serif;letter-spacing:.07em;color:#fff;
   -webkit-text-stroke:.12cqw #ffcaca;text-shadow:0 0 .3cqw #fff,0 0 1.1cqw #ffd2d2,0 0 2.6cqw #ff4a4a99}
-.side .name{font-size:2.9cqw}
+.side .name{font-size:3.6cqw}
 .board{position:relative;padding:.8cqw 1.4cqw;--row:3cqw;
   background:repeating-linear-gradient(#0000 0 calc(var(--row) - .18cqw),#00000014 calc(var(--row) - .18cqw) var(--row)) 0 1cqw/100% var(--row),linear-gradient(#fff,#fffdf4 60%,#fff4dd);
   box-shadow:inset 0 0 2cqw #ffffff,0 0 3cqw #fff6e6aa,0 0 7cqw #ffe8c255}
@@ -59,8 +59,8 @@ a:focus-visible{outline:2px solid #ffd27a;outline-offset:3px}
 .board a{text-decoration:none}
 .letters{font:600 2.05cqw/1 "Oswald",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#e0101c;text-shadow:0 0 1px #ff5a5a55}
 .board a:hover .letters{color:#7a0a10}
-.side .board{padding:1cqw .6cqw;text-align:center}
-.side .board p{margin:0;line-height:var(--row);font:600 1.9cqw/var(--row) "Oswald";text-transform:uppercase;letter-spacing:.06em;color:#e0101c;white-space:nowrap}
+.side .board{padding:.8cqw .8cqw}
+.side .board ol{column-gap:2cqw}
 .edge{height:1cqw;background:#ff4a4a;filter:drop-shadow(0 0 4px #ff2a2a) drop-shadow(0 0 10px #ff2a2a)}
 .soffit{height:3.4cqw;margin:0 3%;border-radius:0 0 30% 30%/0 0 100% 100%;background-color:#140a0a;
   background-image:
@@ -133,7 +133,13 @@ footer a{color:#b9ae9b}
   .mq{grid-template-columns:1fr;margin:0 10px}
   .soffit{margin:0 12px}
   .board ol{column-gap:5cqw}
-  .side{display:none}
+  .side{transform:none!important;order:2}
+  .side .side-crown,.side .stripes,.side .band,.side .edge{display:none}
+  .side .board{padding-top:0;padding-bottom:0}
+  .front .edge{display:none}
+  .side .board ol{column-gap:5cqw}
+  .mq{display:flex;flex-direction:column}
+  .front{order:1}.side.right{order:3}
   .name{font-size:9cqw}
   .board{--row:6.4cqw}
   .letters{font-size:4.4cqw}
@@ -178,7 +184,7 @@ footer a{color:#b9ae9b}
 <!-- marquee: everything rated 10 -->
 <section class="marquee" aria-labelledby="mq-h">
   <div class="mq">
-    <div class="face side left" aria-hidden="true">
+    <div class="face side left">
       <svg class="side-crown" viewBox="0 0 200 120" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
   <path class="fan-bg" d="M40 120V60a60 60 0 0 1 120 0V120z"/>
   <path class="red-tube" d="M40 120V60a60 60 0 0 1 120 0V120"/>
@@ -188,9 +194,11 @@ footer a{color:#b9ae9b}
   <path class="red-tube" d="M0 120a40 40 0 0 1 40-40M200 120a40 40 0 0 0-40-40"/>
 </svg>
       <div class="stripes"></div>
-      <div class="band"><p class="name">FILMS</p></div>
+      <div class="band" aria-hidden="true"><p class="name">FILMS</p></div>
       <div class="stripes"></div>
-      <div class="board"><p>My favorites</p><p>{{COUNT_MARQUEE}} films</p></div>
+      <div class="board"><ol aria-label="Now showing, continued">
+{{MARQUEE_LEFT}}
+      </ol></div>
       <div class="edge"></div>
     </div>
     <div class="face front">
@@ -214,7 +222,7 @@ footer a{color:#b9ae9b}
       </div>
       <div class="edge"></div>
     </div>
-    <div class="face side right" aria-hidden="true">
+    <div class="face side right">
       <svg class="side-crown" viewBox="0 0 200 120" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
   <path class="fan-bg" d="M40 120V60a60 60 0 0 1 120 0V120z"/>
   <path class="red-tube" d="M40 120V60a60 60 0 0 1 120 0V120"/>
@@ -224,9 +232,11 @@ footer a{color:#b9ae9b}
   <path class="red-tube" d="M0 120a40 40 0 0 1 40-40M200 120a40 40 0 0 0-40-40"/>
 </svg>
       <div class="stripes"></div>
-      <div class="band"><p class="name">FILMS</p></div>
+      <div class="band" aria-hidden="true"><p class="name">FILMS</p></div>
       <div class="stripes"></div>
-      <div class="board"><p>Rated ten</p><p>out of ten</p></div>
+      <div class="board"><ol aria-label="Now showing, continued">
+{{MARQUEE_RIGHT}}
+      </ol></div>
       <div class="edge"></div>
     </div>
   </div>
