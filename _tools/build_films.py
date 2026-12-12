@@ -263,14 +263,12 @@ def build(paths, offline=False):
 
     page = TEMPLATE.read_text()
     updated = datetime.now(timezone.utc).strftime("%B %-d, %Y")
-    # Two posters flank the box office; the rest line the wall.
-    flank, wall = posters[:2], posters[2:]
-    cols = 1 if len(marquee) <= 6 else 2 if len(marquee) <= 24 else 3
+    # Four posters flank the doors, two on each side; the rest line the wall around the corner.
+    flank, wall = posters[:4], posters[4:]
     fills = {
         "MARQUEE": marquee_html(marquee),
-        "MARQUEE_COLS": str(cols),
-        "FLANK_LEFT": poster_html(flank[0], have[flank[0]["id"]]) if flank else "",
-        "FLANK_RIGHT": poster_html(flank[1], have[flank[1]["id"]]) if len(flank) > 1 else "",
+        "FLANK_LEFT": "\n".join(poster_html(f, have[f["id"]]) for f in flank[:2]),
+        "FLANK_RIGHT": "\n".join(poster_html(f, have[f["id"]]) for f in flank[2:]),
         "POSTERS": "\n".join(poster_html(f, have[f["id"]]) for f in wall),
         "ALL": list_html(everything),
         "COUNT": str(len(shown)),
