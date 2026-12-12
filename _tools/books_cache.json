@@ -7085,6 +7085,7 @@
    "binding": "Paperback",
    "publisher": "Yale University Press"
   },
+  "hide": true,
   "kind": "non-fiction book by james c. scott | seeing like a state: how certain schemes to improve the human condition have failed is a book by james c.",
   "pages": 454,
   "palette": [
@@ -12742,6 +12743,7 @@
    "binding": "Hardcover",
    "publisher": "Harper"
   },
+  "hide": true,
   "kind": "",
   "pages": 384,
   "palette": [
