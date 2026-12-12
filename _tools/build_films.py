@@ -11,7 +11,7 @@ Usage (from the repo root):
 Where each film goes:
     rated 10           the marquee
     rated 7, 8 or 9    a poster case on the front of the theater
-    everything else    only in "All movies I've watched" (which lists every film, rated or not)
+    everything else    "Other movies I've rated", a plain list on the sidewalk out front
 
 Only feature-length kinds of titles are kept (Movie, TV Movie, Video, Short); series and episodes
 are left out.
@@ -252,7 +252,8 @@ def build(paths, offline=False):
     marquee = sorted([f for f in shown if f["rating"] == 10], key=by_rated, reverse=True)
     posters = sorted([f for f in shown if f["rating"] in (7, 8, 9)],
                      key=lambda f: (-f["rating"], f["rated"] and -int(f["rated"].replace("-", "")) or 0, f["title"]))
-    everything = sorted(shown, key=lambda f: (sort_key_title(f["title"]), f["year"]))
+    others = sorted([f for f in shown if f["rating"] not in (7, 8, 9, 10)],
+                    key=lambda f: (sort_key_title(f["title"]), f["year"]))
 
     print(f"{len(shown)} films: {len(marquee)} on the marquee, {len(posters)} posters, "
           f"{len(shown) - len(marquee) - len(posters)} more in the list")
@@ -270,8 +271,8 @@ def build(paths, offline=False):
         "FLANK_LEFT": "\n".join(poster_html(f, have[f["id"]]) for f in flank[:2]),
         "FLANK_RIGHT": "\n".join(poster_html(f, have[f["id"]]) for f in flank[2:]),
         "POSTERS": "\n".join(poster_html(f, have[f["id"]]) for f in wall),
-        "ALL": list_html(everything),
-        "COUNT": str(len(shown)),
+        "ALL": list_html(others),
+        "COUNT_OTHER": f"{len(others)} film" + ("" if len(others) == 1 else "s"),
         "COUNT_MARQUEE": str(len(marquee)),
         "COUNT_POSTERS": str(len(posters)),
         "UPDATED": updated,
