@@ -1,0 +1,5 @@
+# Cloudflare Worker behind traughber.me/meat. See worker.js and .github/workflows/meater-worker.yml.
+name = "meater"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true

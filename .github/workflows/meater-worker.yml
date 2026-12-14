@@ -1,0 +1,47 @@
+# Deploys the small Cloudflare Worker that feeds traughber.me/meat its MEATER temperatures
+# (_tools/meater-worker). It runs whenever the worker changes, or by hand from the Actions tab.
+#
+# One-time setup, in this repository's Settings -> Secrets and variables -> Actions:
+#   CLOUDFLARE_API_TOKEN   a Cloudflare API token made from the "Edit Cloudflare Workers" template
+#   CLOUDFLARE_ACCOUNT_ID  shown on the Cloudflare dashboard's Workers & Pages overview
+#   MEATER_EMAIL           the MEATER Cloud account email
+#   MEATER_PASSWORD        the MEATER Cloud account password
+# The first run prints the worker's address (https://meater.<your-subdomain>.workers.dev).
+# Put that address in meat/index.html as MEATER_API.
+
+name: Deploy MEATER worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_tools/meater-worker/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: meater-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: _tools/meater-worker
+          command: deploy
+          secrets: |
+            MEATER_EMAIL
+            MEATER_PASSWORD
+        env:
+          MEATER_EMAIL: ${{ secrets.MEATER_EMAIL }}
+          MEATER_PASSWORD: ${{ secrets.MEATER_PASSWORD }}
