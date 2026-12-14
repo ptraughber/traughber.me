@@ -1,0 +1,31 @@
+# Tests the MEATER connection behind traughber.me/meat: logs in to MEATER Cloud with the
+# MEATER_EMAIL and MEATER_PASSWORD repository secrets, lists what the probes report, and shows
+# what the page's worker would hand the page. Logs never include the login or the token.
+
+name: Test MEATER connection
+
+on:
+  push:
+    branches: [claude/meat-page]
+    paths:
+      - ".github/workflows/meater-test.yml"
+      - "_tools/meater-worker/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ask MEATER what's cooking
+        run: node _tools/meater-worker/test.mjs
+        env:
+          MEATER_EMAIL: ${{ secrets.MEATER_EMAIL }}
+          MEATER_PASSWORD: ${{ secrets.MEATER_PASSWORD }}
